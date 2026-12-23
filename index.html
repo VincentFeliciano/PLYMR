@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLYMR | 3D printable minis and custom resin prints</title>
+<meta name="claude:search" content="A retro-styled shop website for PLYMR, a maker of 3D printable miniatures, STL files and custom resin prints. Visitors browse grimdark and fantasy minis in a photo gallery, see retro promo posters, read about custom orders and follow links to the Etsy shop and socials. Black and mustard yellow with burnt orange, brown and cream, sunbursts, halftone dots and pulp-ad type, like a 1970s comic-book advert.">
+<meta name="description" content="PLYMR makes 3D printable miniatures and STL files, grimdark and fantasy, plus custom resin prints. Shop on Etsy.">
+<meta property="og:title" content="PLYMR | Print your own army">
+<meta property="og:description" content="3D printable minis, STL files and custom resin prints.">
+<meta property="og:image" content="assets/og-image.jpg">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&family=Shrikhand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="stripes top" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="PLYMR home"><img src="assets/logo-yellow.png" alt="PLYMR" width="390" height="138"></a>
+  <nav>
+    <a href="#shop">Shop</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#custom">Custom</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn small" href="https://www.etsy.com/shop/PLYMR" target="_blank" rel="noopener">Shop on Etsy</a>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="hero-copy">
+    <p class="kicker">3D printable minis &amp; STL files</p>
+    <h1>Print your own <span>army!</span></h1>
+    <p class="say">PLYMR, pronounced <b>[paa&nbsp;-&nbsp;luh&nbsp;-&nbsp;mer]</b></p>
+    <p class="lead">Grimdark warriors, fantasy heroes and display pieces, sculpted for 32mm tables. Download the STL and print at home, or have us print it for you in crisp grey resin.</p>
+    <div class="ctas">
+      <a class="btn" href="https://www.etsy.com/shop/PLYMR" target="_blank" rel="noopener">Shop on Etsy</a>
+      <a class="btn ghost" href="#custom">Custom orders</a>
+    </div>
+  </div>
+  <figure class="hero-art">
+    <div class="ring"><img src="assets/print-winged-knight.jpg" alt="Winged knight miniature in grey resin, sword raised" width="720" height="960"></div>
+    <div class="burst">Print<br>at<br>home!</div>
+  </figure>
+</section>
+
+<div class="ticker" aria-hidden="true"><div><span>Grimdark minis</span><span>Fantasy minis</span><span>32mm STL files</span><span>Custom resin prints</span><span>Print at home</span><span>Grimdark minis</span><span>Fantasy minis</span><span>32mm STL files</span><span>Custom resin prints</span><span>Print at home</span></div></div>
+
+<section class="shop" id="shop">
+  <div class="wrap">
+    <h2>What's in the shop</h2>
+    <p class="sub">Instant-download STL files on Etsy, ready for your resin or filament printer.</p>
+    <div class="cats">
+      <article class="cat y"><h3>Grimdark minis</h3><p>Gas masks, halos, trench coats and holy terror. Heroes and horrors for gritty skirmish games.</p></article>
+      <article class="cat k"><h3>Modular Minis</h3><p>Our fantasy line. Dwarves, wizards, rogues and knights built to mix and match.</p></article>
+      <article class="cat o"><h3>Kawaii Pop</h3><p>Chunky, cute collectible figures with big personality.</p></article>
+      <article class="cat c"><h3>Display statues</h3><p>Larger centrepiece sculpts made for the shelf, not just the table.</p></article>
+      <article class="cat b"><h3>Household items</h3><p>Fun printable pieces for around the home and desk.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="posters" aria-labelledby="posters-h">
+  <div class="wrap">
+    <div class="row-head">
+      <h2 id="posters-h">Now showing</h2>
+      <div class="arrows"><button type="button" id="prev" aria-label="Previous poster">&#8592;</button><button type="button" id="next" aria-label="Next poster">&#8594;</button></div>
+    </div>
+  </div>
+  <div class="reel" id="reel" tabindex="0"></div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <h2>Fresh from the light box</h2>
+    <p class="sub">Real prints, straight off the build plate. Every mini ships as unpainted grey resin, ready for your brush.</p>
+    <div class="tabs" role="tablist" id="tabs">
+      <button type="button" role="tab" aria-selected="true" data-f="all">All</button>
+      <button type="button" role="tab" aria-selected="false" data-f="grim">Grimdark</button>
+      <button type="button" role="tab" aria-selected="false" data-f="fantasy">Fantasy</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="showcase" aria-labelledby="show-h">
+  <div class="wrap show-in">
+    <div class="show-main"><img id="ogre" src="assets/ogre-front.jpg" alt="Painted ogre miniature, front view" width="720" height="960"></div>
+    <div class="show-copy">
+      <p class="tag">Showcase paint job</p>
+      <h2 id="show-h">From grey to glory</h2>
+      <p>This brute started as one of our grey prints. We painted it to show what a little time and a lot of rust and blood red can do.</p>
+      <p class="note">Painted pieces are for show only. Every mini we sell ships grey and unpainted.</p>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+  </div>
+</section>
+
+<section class="busts" id="custom">
+  <div class="wrap bust-in">
+    <figure class="cameo"><img src="assets/custom-bust.jpg" alt="White resin memorial bust of a man in a flat cap" width="720" height="960" loading="lazy"></figure>
+    <div class="bust-copy">
+      <p class="tag">Custom busts</p>
+      <h2>Keep them close</h2>
+      <p>Send us a few photos of a person or a beloved pet and we'll sculpt a one-of-a-kind memorial bust, printed in smooth, high-detail resin.</p>
+      <p>Every bust is sculpted to order from your photos and ships unpainted.</p>
+      <a class="btn" href="mailto:plymrco@gmail.com?subject=Custom%20bust">Start a bust</a>
+    </div>
+  </div>
+</section>
+
+<section class="custom">
+  <div class="wrap">
+    <h2>More custom resin work</h2>
+    <p class="sub">Have an idea? We sculpt and print one-off pieces in high-detail resin.</p>
+    <ul class="chips">
+      <li>Pet memorial busts</li><li>Faces &amp; portraits</li><li>Ornaments</li><li>Cameos</li><li>Cosplay pieces</li><li>Accessories</li><li>Custom models</li><li>Sculpting</li><li>Batch printing</li>
+    </ul>
+    <p class="fine">We don't print functional or dimension-accurate parts. Prints ship unpainted.</p>
+    <a class="btn dark" href="mailto:plymrco@gmail.com?subject=Custom%20order">Ask for a quote</a>
+    <p class="mail">plymrco@gmail.com</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Follow the build</h2>
+    <div class="socials">
+      <a href="https://www.etsy.com/shop/PLYMR" target="_blank" rel="noopener"><b>Etsy</b><span>etsy.com/shop/PLYMR</span></a>
+      <a href="https://www.instagram.com/plymrco" target="_blank" rel="noopener"><b>Instagram</b><span>@plymrco</span></a>
+      <a href="https://www.threads.net/@plymrco" target="_blank" rel="noopener"><b>Threads</b><span>@plymrco</span></a>
+      <a href="https://www.pinterest.com/plymrco" target="_blank" rel="noopener"><b>Pinterest</b><span>plymrco</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap foot">
+    <img src="assets/logo-yellow.png" alt="PLYMR" width="195" height="69">
+    <p>&copy; 2026 PLYMR &middot; Made by <a href="https://vincentfeliciano.github.io/yellowbrick" target="_blank" rel="noopener">Yellow Brick</a></p>
+  </div>
+</footer>
+
+<dialog id="box"><button type="button" id="close" aria-label="Close">&#10005;</button><img id="big" alt=""><p id="cap"></p></dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
