@@ -83,9 +83,7 @@ a:focus-visible,button:focus-visible,.card:focus-visible{outline:3px solid var(-
 .arch{position:relative;border-radius:999px 999px 0 0;
   box-shadow:0 0 0 var(--band) var(--mustard),0 0 0 calc(var(--band)*2) var(--orange),0 0 0 calc(var(--band)*3) var(--red),0 0 0 calc(var(--band)*4) var(--teal)}
 .arch img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 28%;border-radius:999px 999px 0 0}
-.planet{position:absolute;z-index:2;top:2px;left:0;width:clamp(64px,9vw,92px);aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle,rgba(14,13,12,.28) 30%,transparent 34%) 0 0/6px 6px,var(--red)}
-.planet::after{content:"";position:absolute;inset:38% -30%;border:3px solid var(--cream);border-radius:50%;transform:rotate(-18deg)}
+.seal{position:absolute;z-index:2;top:0;left:0;width:clamp(88px,11vw,124px);height:auto;transform:rotate(-12deg);filter:drop-shadow(4px 4px 0 var(--ink))}
 .burst{position:absolute;z-index:2;top:6px;right:0;display:grid;place-items:center;width:clamp(100px,12vw,132px);aspect-ratio:1;padding:12px;text-align:center;
   background:var(--cream);color:var(--ink);font:400 clamp(14px,1.6vw,18px)/1.02 var(--slab);transform:rotate(10deg);
   clip-path:polygon(50% 0%,59.1% 10%,71.7% 5%,75.6% 17.9%,89.1% 18.8%,86.9% 32.2%,98.7% 38.9%,91% 50%,98.7% 61.1%,86.9% 67.8%,89.1% 81.2%,75.6% 82.1%,71.7% 95%,59.1% 90%,50% 100%,40.9% 90%,28.3% 95%,24.4% 82.1%,10.9% 81.2%,13.1% 67.8%,1.3% 61.1%,9% 50%,1.3% 38.9%,13.1% 32.2%,10.9% 18.8%,24.4% 17.9%,28.3% 5%,40.9% 10%)}
