@@ -108,19 +108,20 @@ a:focus-visible,button:focus-visible,.card:focus-visible{outline:3px solid var(-
 .shop{background:var(--cream);color:var(--ink);padding:clamp(70px,9vw,120px) 0 clamp(60px,8vw,100px)}
 .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-top:40px}
 .cat{position:relative;overflow:hidden;padding:104px 22px 26px;border-radius:6px}
-.cat::before{content:"";position:absolute;top:22px;left:22px;width:60px;height:60px}
+.cat .ico{position:absolute;top:20px;left:20px;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;box-shadow:5px 5px 0 rgba(14,13,12,.22)}
+.cat .ico svg{width:46px;height:46px;display:block}
 .cat h3{font:400 26px/1.05 var(--slab);margin-bottom:10px}
 .cat p{margin:0;font-size:16px}
-.cat.y{background:var(--mustard)}
-.cat.y::before{border-radius:50%;background:var(--red)}
-.cat.k{background:var(--ink);color:var(--cream)}.cat.k h3{color:var(--mustard)}
-.cat.k::before{border-radius:60px 60px 0 0;background:var(--mustard)}
-.cat.o{background:var(--orange);color:var(--paper)}
-.cat.o::before{height:30px;top:52px;border-radius:0 0 60px 60px;background:var(--ink)}
-.cat.c{background:var(--deep);color:var(--cream)}.cat.c h3{color:var(--mustard)}
-.cat.c::before{border-radius:60px 0 0 0;background:var(--orange)}
-.cat.b{background:var(--paper)}
-.cat.b::before{width:46px;height:46px;top:29px;left:29px;background:var(--teal);transform:rotate(45deg)}
+.cat.y{background:var(--mustard)}.cat.y .ico{background:var(--red)}
+.cat.k{background:var(--ink);color:var(--cream)}.cat.k h3{color:var(--mustard)}.cat.k .ico{background:var(--mustard);box-shadow:5px 5px 0 var(--red)}
+.cat.o{background:var(--orange);color:var(--paper)}.cat.o .ico{background:var(--paper)}
+.cat.c{background:var(--deep);color:var(--cream)}.cat.c h3{color:var(--mustard)}.cat.c .ico{background:var(--orange);box-shadow:5px 5px 0 var(--mustard)}
+.cat.b{background:var(--paper)}.cat.b .ico{background:var(--teal)}
+.craft{list-style:none;padding:0;margin:34px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 26px}
+.craft li{display:flex;align-items:center;gap:10px;font:600 15px var(--body);color:var(--ink)}
+.craft .ci{width:48px;height:48px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
+.craft .ci svg{width:34px;height:34px;display:block}
+@media(max-width:600px){.craft{justify-content:flex-start;display:grid;grid-template-columns:1fr 1fr;gap:14px}}
 
 /* poster reel on deep teal */
 .posters{padding:clamp(60px,8vw,100px) 0;background:var(--deep)}
