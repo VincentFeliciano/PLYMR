@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask for a quote | PLYMR</title>
+<meta name="claude:search" content="Ask for a quote page for PLYMR custom resin prints. Customers send photos, video, 3D files and a description of what they want printed, such as a memorial bust, a print of their own STL file or a custom model, and get a quote by email. Mid-century modern poster style in black and mustard yellow with orange, red, teal and cream stripes.">
+<meta name="description" content="Ask PLYMR for a quote on a custom resin print. Send photos, video, STL files and details, and we'll reply by email.">
+<meta property="og:title" content="Ask PLYMR for a quote">
+<meta property="og:description" content="Send photos, video, STL files and details. We'll reply with a price by email.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://plymrco.com/quote/">
+<meta property="og:image" content="https://plymrco.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://plymrco.com/quote/">
+<link rel="icon" href="../favicon.ico?v=p2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png?v=p2">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=p2">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=quote1">
+<style>
+/* quote page */
+.qhero{position:relative;overflow:hidden;isolation:isolate;padding:clamp(44px,7vw,96px) 0 clamp(40px,6vw,72px);
+  background:repeating-conic-gradient(from 0deg at 100% 100%,#14110e 0 6deg,var(--ink) 6deg 12deg)}
+.qhero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../patterns/site-p-teal.svg) 0 0/52px 104px;
+  -webkit-mask:radial-gradient(60% 90% at 0 0,#000,transparent 75%);mask:radial-gradient(60% 90% at 0 0,#000,transparent 75%);opacity:.7}
+.qhero-in{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,4vw,60px);align-items:center}
+.qhero h1{font:400 clamp(44px,7vw,88px)/.98 var(--slab);color:var(--mustard);text-shadow:3px 3px 0 var(--red);margin:0}
+.qhero .lead{max-width:52ch;margin:22px 0 0;font-size:clamp(17px,1.8vw,20px)}
+.qseal{justify-self:center;width:min(100%,300px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;
+  background:var(--mustard);color:var(--ink);box-shadow:0 0 0 14px var(--orange),0 0 0 28px var(--red),0 0 0 42px var(--teal);
+  font:400 clamp(26px,3.2vw,36px)/1.05 var(--slab);transform:rotate(-6deg);margin:42px}
+.qseal small{display:block;margin-top:10px;font:700 15px/1.3 var(--body);letter-spacing:.04em}
+@media(max-width:760px){.qhero-in{grid-template-columns:1fr}.qseal{width:200px;margin:34px auto 30px}}
+
+/* what to send */
+.send{background:var(--cream);color:var(--ink);padding:clamp(56px,7vw,96px) 0}
+.send h2{color:var(--ink)}
+.kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:34px 0 0;padding:0;list-style:none}
+.kinds li{padding:24px 22px 26px;border-radius:6px}
+.kinds li:nth-child(1){background:var(--mustard)}
+.kinds li:nth-child(2){background:var(--ink);color:var(--cream)}
+.kinds li:nth-child(3){background:var(--orange);color:var(--paper)}
+.kinds li:nth-child(4){background:var(--deep);color:var(--cream)}
+.kinds b{display:block;font:400 24px/1.05 var(--slab);margin:14px 0 8px}
+.kinds li:nth-child(2) b,.kinds li:nth-child(4) b{color:var(--mustard)}
+.kinds p{margin:0;font-size:16px}
+.kinds svg{width:52px;height:52px}
+@media(max-width:900px){.kinds{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.kinds{grid-template-columns:1fr}}
+.jobs{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 0;padding:0;list-style:none}
+.jobs li{padding:8px 16px;border:2px solid var(--ink);border-radius:999px;font:600 15px var(--body)}
+
+/* the form */
+.formzone{padding:clamp(56px,7vw,96px) 0;background:var(--deep)}
+.formzone h2{color:var(--mustard)}
+.formzone .sub{color:var(--cream)}
+.card-form{margin:30px 0 0;padding:clamp(18px,3vw,36px);background:var(--paper);color:var(--ink);border-radius:8px;
+  box-shadow:10px 10px 0 var(--mustard)}
+.card-form iframe{display:block;width:100%;min-height:420px;border:0}
+.mailcard h3{font:400 clamp(26px,3vw,34px)/1.05 var(--slab);margin:0 0 12px}
+.mailcard ol{margin:16px 0 24px;padding-left:22px}
+.mailcard li{margin:6px 0}
+.mailcard .addr{margin:14px 0 0;font:600 17px var(--body)}
+.mailcard .addr a{color:var(--ink)}
+.limits{margin:18px 0 0;font-size:15px;color:var(--cream)}
+.or{margin:28px 0 0;color:var(--cream);font-size:16px}
+.or a{color:var(--mustard);font-weight:600}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:var(--mustard)}
+.btn.ink:hover{background:var(--orange);border-color:var(--orange);color:var(--paper)}
+.back{padding:36px 0 0;background:var(--ink)}
+</style>
+</head>
+<body>
+
+<div class="stripes top" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<header class="nav">
+  <a class="brand" href="../" aria-label="PLYMR home"><img src="../assets/logo-yellow.png" alt="PLYMR" width="390" height="138"></a>
+  <nav>
+    <a href="../#shop">Shop</a>
+    <a href="../#gallery">Gallery</a>
+    <a href="../#custom">Custom</a>
+    <a href="../#contact">Contact</a>
+  </nav>
+  <a class="btn small" href="https://www.etsy.com/shop/PLYMR" target="_blank" rel="noopener">Shop on Etsy</a>
+</header>
+
+<main>
+
+<section class="qhero">
+  <div class="wrap qhero-in">
+    <div>
+      <p class="tag">Custom resin prints</p>
+      <h1>Ask for a quote</h1>
+      <p class="lead">Tell us what you want printed and send everything you've got: photos, video, files and notes. The more we see, the better the quote. We'll reply with a price by email.</p>
+    </div>
+    <div class="qseal" aria-hidden="true"><div>Show us<br>what you<br>want!<small>PHOTOS &middot; VIDEO &middot; FILES</small></div></div>
+  </div>
+</section>
+
+<div class="stripes ground" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<section class="send" aria-labelledby="send-h">
+  <div class="wrap">
+    <h2 id="send-h">What to send us</h2>
+    <p class="sub">Send as much as you can. Any mix of these works.</p>
+    <ul class="kinds">
+      <li><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="4" y="12" width="44" height="32" rx="4" fill="#0e0d0c"/><rect x="17" y="6" width="18" height="8" rx="2" fill="#0e0d0c"/><circle cx="26" cy="28" r="10" fill="#f8c51a"/><circle cx="26" cy="28" r="5" fill="#c7352b"/></svg><b>Photos</b><p>Pictures of the person, pet or thing. Front, sides and back help most.</p></li>
+      <li><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="4" y="13" width="32" height="26" rx="4" fill="#f8c51a"/><path d="M36 22l12-7v22l-12-7z" fill="#d2642b"/><path d="M15 20v12l10-6z" fill="#0e0d0c"/></svg><b>Video</b><p>A slow walk-around video shows shape and detail better than any photo.</p></li>
+      <li><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M11 4h21l10 10v34H11z" fill="#f7f0dd"/><path d="M32 4v10h10" fill="#0e0d0c"/><text x="26.5" y="38" text-anchor="middle" font-family="Alfa Slab One,Georgia,serif" font-size="10" fill="#0e0d0c">STL</text></svg><b>3D files</b><p>Have an STL, OBJ or 3MF? Send it and we'll print it in resin for you.</p></li>
+      <li><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="8" y="6" width="36" height="42" rx="4" fill="#f8c51a"/><path d="M15 17h22M15 25h22M15 33h14" stroke="#1c3437" stroke-width="3" stroke-linecap="round"/></svg><b>The details</b><p>How big, how many, any colors or changes, and when you need it by.</p></li>
+    </ul>
+    <ul class="jobs" aria-label="Jobs we quote">
+      <li>Memorial busts</li><li>Pet memorials</li><li>Print my STL</li><li>Faces &amp; portraits</li><li>Ornaments</li><li>Cameos</li><li>Cosplay pieces</li><li>Custom models</li><li>Batch printing</li>
+    </ul>
+  </div>
+</section>
+
+<section class="formzone" id="quote-form" aria-labelledby="form-h">
+  <div class="wrap">
+    <h2 id="form-h">Start your quote</h2>
+    <p class="sub" id="form-sub">Fill this in and attach your photos, video and files. No account needed.</p>
+    <div class="card-form" id="formcard">
+      <!-- The upload form loads here once its Tally link is set in the script below. Until then, this email card shows. -->
+      <div class="mailcard" id="mailcard">
+        <h3>Email us your project</h3>
+        <p>Send one email with everything in it:</p>
+        <ol>
+          <li>What you'd like printed, and roughly how big</li>
+          <li>Photos, video or 3D files attached</li>
+          <li>Video too big to attach? Paste a Google Drive, Dropbox or YouTube link</li>
+          <li>How many you need, and by when</li>
+        </ol>
+        <a class="btn ink" id="mailbtn" href="mailto:plymrco@gmail.com?subject=Quote%20request">Email PLYMR</a>
+        <p class="addr"><a href="mailto:plymrco@gmail.com?subject=Quote%20request">plymrco@gmail.com</a></p>
+      </div>
+    </div>
+    <p class="limits" id="limits" hidden>Each upload can be up to 10 MB. For a bigger video, paste a Google Drive, Dropbox or YouTube link in the form.</p>
+    <p class="or" id="or" hidden>Rather email? Send it all to <a href="mailto:plymrco@gmail.com?subject=Quote%20request">plymrco@gmail.com</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap foot">
+    <a href="../"><img src="../assets/logo-yellow.png" alt="PLYMR home" width="195" height="69"></a>
+    <p>&copy; 2026 PLYMR &middot; Made by <a href="https://vincentfeliciano.github.io/yellowbrick" target="_blank" rel="noopener">Yellow Brick</a></p>
+  </div>
+</footer>
+
+<script>
+{
+  // Paste the Tally form id here (the part after tally.so/r/ in the form's share link) to turn on the upload form.
+  const TALLY_ID = 'Ge0aeL';
+
+  const params = new URLSearchParams(location.search);
+  const type = params.get('type');
+  const subjects = {bust: 'Custom bust quote', stl: 'Print my STL quote'};
+  const subject = encodeURIComponent(subjects[type] || 'Quote request');
+  const body = encodeURIComponent("Hi PLYMR,\n\nWhat I'd like printed:\nAbout how big:\nHow many:\nNeeded by:\n\nPhotos, video and files are attached (or links below):\n");
+  document.querySelectorAll('a[href^="mailto:plymrco@gmail.com"]').forEach(a => {
+    a.href = 'mailto:plymrco@gmail.com?subject=' + subject + (a.id === 'mailbtn' ? '&body=' + body : '');
+  });
+
+  if (TALLY_ID) {
+    const card = document.getElementById('formcard');
+    const f = document.createElement('iframe');
+    f.dataset.tallySrc = 'https://tally.so/embed/' + TALLY_ID + '?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1';
+    f.loading = 'lazy';
+    f.width = '100%';
+    f.height = '600';
+    f.title = 'PLYMR quote request form';
+    card.replaceChildren(f);
+    document.getElementById('limits').hidden = false;
+    document.getElementById('or').hidden = false;
+    const s = document.createElement('script');
+    s.src = 'https://tally.so/widgets/embed.js';
+    s.onload = () => window.Tally && Tally.loadEmbeds();
+    document.body.append(s);
+  } else {
+    document.getElementById('form-sub').textContent = 'Email works best for now. Attach your photos, video and files.';
+  }
+}
+</script>
+</body>
+</html>
