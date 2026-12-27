@@ -348,3 +348,4 @@ dialog.stl-modal .stlm-main img{max-height:calc(92vh - 130px)}
 dialog.stl-modal .stlm-thumbs img{width:100%;height:100%;max-height:none}
 .stlm-info{font:400 16px/1.5 var(--body, inherit)}
 @media (max-width:760px){dialog.stl-modal .stlm-main img{max-height:58vh}}
+dialog.stl-modal p.tag{margin:0 0 10px;font:600 15px var(--body)}
