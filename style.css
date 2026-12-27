@@ -303,3 +303,39 @@ dialog p{margin:10px 0 0;font:400 20px var(--slab);text-align:center}
 
 .stls.is-short .stl:nth-child(n+13){display:none}
 .buy-foot button.btn{cursor:pointer;font:inherit}
+
+/* STL photo modal */
+button.stl-ph{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;text-align:left;font:inherit;color:inherit}
+button.stl-ph:focus-visible{outline:3px solid var(--mustard);outline-offset:4px}
+.stl-count{position:absolute;left:10px;bottom:12px;padding:4px 10px;border-radius:999px;background:rgba(20,18,16,.82);color:var(--mustard);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.stl h3 .stl-name{padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.stl h3 .stl-name:hover{text-decoration:underline;text-decoration-color:var(--mustard);text-underline-offset:4px}
+.stl-modal{width:min(1100px,94vw);max-height:92vh;padding:0;border:0;border-radius:10px;background:var(--paper);color:var(--ink);box-shadow:0 10px 0 var(--mustard)}
+.stl-modal::backdrop{background:rgba(12,11,10,.82)}
+.stlm{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);max-height:92vh}
+.stlm-x{position:absolute;top:10px;right:10px;z-index:3;width:42px;height:42px;border:0;border-radius:50%;background:var(--ink);color:var(--mustard);font-size:28px;line-height:1;cursor:pointer}
+.stlm-gal{display:flex;flex-direction:column;min-width:0;background:#141210;padding:14px;gap:10px}
+.stlm-main{position:relative;flex:1;min-height:0;display:grid;place-items:center}
+.stlm-main img{max-width:100%;max-height:calc(92vh - 130px);width:auto;height:auto;object-fit:contain;border-radius:4px}
+.stlm-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:var(--mustard);color:var(--ink);font-size:30px;line-height:1;cursor:pointer}
+.stlm-nav.prev{left:6px}.stlm-nav.next{right:6px}
+.stlm-n{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);padding:3px 10px;border-radius:999px;background:rgba(20,18,16,.8);color:var(--paper);font-size:13px}
+.stlm-thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.stlm-thumbs button{flex:0 0 64px;height:64px;padding:0;border:2px solid transparent;border-radius:4px;background:none;cursor:pointer;opacity:.6}
+.stlm-thumbs button[aria-current=true]{border-color:var(--mustard);opacity:1}
+.stlm-thumbs img{width:100%;height:100%;object-fit:cover;border-radius:2px}
+.stlm-info{padding:30px 28px 28px;overflow-y:auto;max-height:92vh}
+.stlm-info h2{margin:4px 0 8px;font:400 clamp(28px,3vw,38px)/1.05 var(--slab)}
+.stlm-sub{margin:0 0 18px;color:#3b342c}
+.stlm-buy{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.stlm-price{display:grid;place-items:center;width:64px;aspect-ratio:1;border-radius:50%;background:var(--mustard);color:var(--ink);font:400 22px/1 var(--slab)}
+.stlm-buy .btn{background:var(--ink);border-color:var(--ink);color:var(--mustard)}
+.stlm-buy .btn:hover{background:var(--orange);border-color:var(--orange);color:var(--paper)}
+.stlm-desc{font-size:15px;line-height:1.55;color:#2c2721}
+.stlm-desc p{margin:0 0 12px}.stlm-desc ul{margin:0 0 14px;padding-left:20px}.stlm-desc li{margin-bottom:4px}
+@media (max-width:760px){
+ .stl-modal{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0}
+ .stlm{grid-template-columns:1fr;max-height:100dvh;overflow-y:auto}
+ .stlm-main img{max-height:58vh}
+ .stlm-info{max-height:none;overflow:visible;padding:22px 18px 40px}
+}
