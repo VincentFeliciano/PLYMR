@@ -300,3 +300,6 @@ dialog p{margin:10px 0 0;font:400 20px var(--slab);text-align:center}
 .stl .btn:hover{background:var(--orange);border-color:var(--orange);color:var(--paper)}
 .buy-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:44px}
 .buy-foot p{margin:0;max-width:46ch;color:var(--stone);font-size:16px}
+
+.stls.is-short .stl:nth-child(n+13){display:none}
+.buy-foot button.btn{cursor:pointer;font:inherit}
