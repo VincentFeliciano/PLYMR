@@ -70,7 +70,7 @@ a:focus-visible,button:focus-visible,.card:focus-visible{outline:3px solid var(-
   padding:clamp(36px,6vw,80px) clamp(16px,5vw,64px) 0;min-height:min(86vh,760px);overflow:hidden;isolation:isolate}
 /* small [P] step-and-repeat across the whole hero, fading into the bottom-right corner */
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(patterns/site-p-teal.svg) 0 0/52px 104px;
-  -webkit-mask:linear-gradient(to bottom right,#000 35%,transparent 100%);mask:linear-gradient(to bottom right,#000 35%,transparent 100%);opacity:.7}
+  -webkit-mask:linear-gradient(to bottom right,#000 35%,transparent 100%);mask:linear-gradient(to bottom right,#000 35%,transparent 100%);opacity:.55}
 .hero-copy{align-self:center;padding-bottom:clamp(40px,6vw,80px)}
 .kicker{margin:0 0 16px;font:600 clamp(15px,1.6vw,18px) var(--body);color:var(--orange)}
 .hero h1{font:400 clamp(50px,8vw,104px)/.98 var(--slab);color:var(--mustard);text-shadow:3px 3px 0 var(--red)}
