@@ -20,43 +20,56 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css?v=litho3">
-<style>[hidden]{display:none!important}:where(.mk) :is(button,input,select){font:inherit;color:inherit}
-.mk-head{display:flex;flex-wrap:wrap;align-items:end;gap:8px 26px;padding-block:clamp(24px,3.4vw,44px) 22px}
-.mk-head h1{margin:0;font:400 clamp(34px,5vw,60px)/1 var(--slab);color:var(--mustard);text-shadow:3px 3px 0 var(--red)}
-.mk-head p{margin:0;max-width:56ch}
-.mk{display:grid;grid-template-columns:minmax(0,1fr) 400px}
-#stage{position:relative;overflow:clip;padding:26px 20px;background:repeating-conic-gradient(from 0deg at 50% 46%,#22403f 0 6deg,var(--deep) 6deg 12deg)}
-.st{position:sticky;top:104px;display:flex;flex-direction:column;align-items:center;gap:18px}
+<style>[hidden]{display:none!important}
+:where(.mk) :is(button,input,select){font:inherit;color:inherit}
+/* slim bar: menu and title share one line */
+.stripes.top i{height:2px}
+.nav{padding-block:4px;min-height:0;gap:18px}
+.nav .brand img{height:26px;width:auto}
+.nav h1{margin:0;font:400 20px/1 var(--slab);color:var(--mustard);white-space:nowrap}
+.nav nav{margin-left:auto}
+.nav nav a{padding:6px 10px;font-size:15px}
+.nav .btn.small{min-height:32px;padding:0 14px;font-size:14px}
+.mk{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,34vw,372px)}
+#stage{position:relative;overflow:clip;padding:12px 16px;background:repeating-conic-gradient(from 0deg at 50% 46%,#22403f 0 6deg,var(--deep) 6deg 12deg)}
 #stage.over{box-shadow:inset 0 0 0 6px var(--mustard)}
-#panel{position:relative;line-height:0;width:100%;display:grid;justify-items:center}
-#panel::before{content:"";position:absolute;inset:-16%;background:radial-gradient(closest-side,#f8c51a88,#f8c51a22 60%,transparent);pointer-events:none}
+.st{height:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+#panel{position:relative;flex:1;min-height:0;width:100%;display:grid;place-items:center;line-height:0}
+#panel::before{content:"";position:absolute;inset:-6%;background:radial-gradient(closest-side,#f8c51a88,#f8c51a22 60%,transparent);pointer-events:none}
 .dark #panel::before{opacity:0}
-#view{position:relative;display:block;max-width:100%;touch-action:none;cursor:grab;box-shadow:0 14px 30px #0008}
-#view.brush{cursor:crosshair}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#view{position:relative;display:block;touch-action:none;cursor:grab;box-shadow:0 10px 24px #0008}#view.brush{cursor:crosshair}
+#hint{margin:0;font-size:15px;line-height:1.3;text-align:center}
+.mk dl{margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 20px;padding:6px 16px;border-radius:6px;background:var(--paper);color:var(--ink);font-size:14px}
+.mk dl div{display:flex;gap:6px}.mk dt{font-size:14px;font-weight:400}.mk dd{margin:0;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .seg{display:flex;border:2px solid var(--cream);border-radius:999px;overflow:hidden;background:var(--ink)}
-.seg button{flex:1;min-height:42px;padding:0 15px;border:0;background:none;cursor:pointer;font-weight:600;font-size:16px;white-space:nowrap}
-.seg button[aria-pressed=true]{background:var(--mustard);color:var(--ink)}
-.seg button:focus-visible{outline-offset:-4px}
-#hint{margin:0;font-size:16px;text-align:center}
-
-.mk aside{background:var(--ink);padding:20px 22px 26px;display:grid;gap:20px;align-content:start}
-.mk .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:0 22px;border:2px solid var(--mustard);border-radius:999px;background:var(--mustard);color:var(--ink);font-weight:700;font-size:18px;cursor:pointer;text-align:center}
+.seg button{flex:1;min-height:32px;padding:0 13px;border:0;background:none;cursor:pointer;font-weight:600;font-size:15px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--mustard);color:var(--ink)}.seg button:focus-visible{outline-offset:-4px}
+.mk aside{display:flex;flex-direction:column;min-height:0;background:var(--ink)}
+.ctl{flex:1;min-height:0;overflow-y:auto;display:grid;gap:10px;align-content:start;padding:12px 16px}
+.end{padding:8px 16px 12px;display:grid;gap:6px;border-top:2px solid var(--coal)}
+.mk .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:40px;padding:0 18px;border:2px solid var(--mustard);border-radius:999px;background:var(--mustard);color:var(--ink);font-weight:700;font-size:16px;cursor:pointer}
 .mk .btn:hover{background:var(--paper);border-color:var(--paper)}.mk .btn:disabled{opacity:.5;cursor:default}
-.sm{min-height:42px;padding:0 15px;border:2px solid var(--cream);border-radius:999px;background:none;font-weight:600;font-size:16px;cursor:pointer}.sm:hover{background:var(--cream);color:var(--ink)}.sm:disabled{opacity:.4}
+.sm{flex:1;min-height:32px;padding:0 10px;border:2px solid var(--cream);border-radius:999px;background:none;font-weight:600;font-size:14px;white-space:nowrap;cursor:pointer}.sm:hover{background:var(--cream);color:var(--ink)}.sm:disabled{opacity:.4}
 #file{position:absolute;opacity:0;width:1px;height:1px}#file:focus-visible+label{outline:3px solid var(--mustard);outline-offset:3px}
-.mk fieldset{border:0;margin:0;padding:0;display:grid;gap:12px}
-.mk legend{padding:0;margin-bottom:10px;font:400 20px var(--slab);color:var(--mustard)}
-.s{display:grid;grid-template-columns:112px 1fr 62px;gap:10px;align-items:center;min-height:36px}.s output{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-.mk input[type=range]{width:100%;accent-color:var(--mustard);height:30px;margin:0}
-.mk select{width:100%;min-height:44px;padding:0 12px;border:2px solid var(--cream);border-radius:8px;background:var(--coal)}
-.l{display:grid;grid-template-columns:112px 1fr;gap:10px;align-items:center}
-#msg{margin:0;padding:10px 14px;border-radius:6px;background:var(--red);color:#fff}#msg.info{background:var(--teal)}
-.mk dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;padding:14px 16px;border-radius:6px;background:var(--paper);color:var(--ink)}
-.mk dl div{display:grid}.mk dt{font-size:15px}.mk dd{margin:0;font-weight:700;font-size:18px}
-.note{margin:0;font-size:15px}.mk summary{cursor:pointer;font:400 20px var(--slab);color:var(--mustard);min-height:36px}details>div{display:grid;gap:12px;padding-top:8px}
-@media(max-width:860px){.mk{grid-template-columns:minmax(0,1fr)}#stage{min-height:0}.mk aside{padding-inline:max(16px,4vw)}}
-.warn{margin:0;padding:10px 14px;border-left:0;border-radius:6px;background:var(--coal);font-size:15px}
+.mk fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}
+.mk legend{padding:0;margin-bottom:4px;font:400 16px/1.2 var(--slab);color:var(--mustard)}
+.s{display:grid;grid-template-columns:82px 1fr 52px;gap:8px;align-items:center;min-height:26px;font-size:15px}.s output{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.mk input[type=range]{width:100%;accent-color:var(--mustard);height:24px;margin:0}
+.mk select{width:100%;min-height:34px;padding:0 8px;border:2px solid var(--cream);border-radius:8px;background:var(--coal);font-size:15px}
+.l{display:grid;grid-template-columns:82px 1fr;gap:8px;align-items:center;font-size:15px}
+#msg{margin:0;padding:6px 12px;border-radius:6px;background:var(--red);color:#fff;font-size:15px;line-height:1.35}#msg.info{background:var(--teal)}
+.warn,.mk .fine{margin:0;padding:0;background:none;color:var(--cream);font:400 14px/1.35 var(--body)}
+#tools{display:grid;gap:6px}.br{display:grid;grid-template-columns:1fr auto;gap:8px}
+.mk summary{cursor:pointer;font:400 16px/1.6 var(--slab);color:var(--mustard)}details>div{display:grid;gap:6px;padding-top:4px}
+@media(min-width:681px) and (min-height:480px){html,body{height:100%}body{display:flex;flex-direction:column;overflow:hidden}
+main{flex:1;min-height:0;display:flex;flex-direction:column}.mk{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}footer{display:none}}
+@media(max-width:1100px){.nav nav{display:none}.nav .btn.small{margin-left:auto}}
+@media(max-width:680px){.mk{grid-template-columns:minmax(0,1fr)}.nav{position:static}#stage{position:sticky;top:0;z-index:5;padding:8px 12px}.st{gap:6px}#panel{flex:none;height:36vh;height:36svh}.mk dl{display:none}.ctl{overflow:visible}
+.seg button,.sm{min-height:40px}.s{min-height:36px}.mk .btn{min-height:46px}.end{position:sticky;bottom:0;background:var(--ink)}.end .fine{display:none}}
+@media(max-width:480px){.nav{gap:10px}.nav h1{font-size:17px}.nav .btn.small{display:none}}
+@media(min-width:681px) and (max-height:960px){.ctl:has(details[open]) fieldset{display:none}}
+@media(min-width:681px) and (max-height:760px){.ctl{gap:8px;padding-block:8px}.mk legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.mk fieldset{gap:5px}.end .fine{display:none}.seg button,.sm{min-height:28px}.end{padding-block:6px 8px}.mk .btn{min-height:36px}}
 </style>
 </head>
 <body>
@@ -64,6 +77,7 @@
 
 <header class="nav">
   <a class="brand" href="../" aria-label="PLYMR home"><img src="../assets/logo-yellow.png" alt="PLYMR" width="390" height="138"></a>
+  <h1>Free lithophane maker</h1>
   <nav>
     <a href="../#buy">Buy STLs</a>
     <a href="../#gallery">Gallery</a>
@@ -74,28 +88,26 @@
   <a class="btn small" href="https://www.etsy.com/shop/PLYMR" target="_blank" rel="noopener">Shop on Etsy</a>
 </header>
 <main id="top">
-<div class="wrap mk-head"><h1>Free lithophane maker</h1><p>Turn a photo into a 5 x 7 in (127 x 178 mm) panel that shows its picture when it's lit from behind. Download the STL and print it at home.</p></div>
 <div class="mk">
 <section id="stage" aria-label="Preview">
   <div class="st"><div class="seg" id="look"><button data-v="on" aria-pressed="true">Light on</button><button data-v="off" aria-pressed="false">Light off</button><button data-v="photo" aria-pressed="false">Photo</button></div>
   <div id="panel"><canvas id="view" width="712" height="508" role="img" aria-label="Lithophane preview"></canvas></div>
-  <p id="hint">Sample picture. Choose a photo to start.</p></div>
+  <p id="hint">Sample picture. Choose a photo to start.</p><dl><div><dt>Size</dt><dd id="oSize"></dd></div><div><dt>Thickest</dt><dd id="oT"></dd></div><div><dt>Resin</dt><dd id="oV"></dd></div><div><dt>File</dt><dd id="oF"></dd></div></dl></div>
 </section>
-<aside>
+<aside><div class="ctl">
   <div><input type="file" id="file" accept="image/*"><label class="btn" for="file">Choose photo</label></div>
   <p id="msg" role="status" hidden></p>
   <fieldset><legend>Framing</legend>
     <div class="seg" id="orient"><button data-v="portrait">Portrait</button><button data-v="landscape">Landscape</button></div>
     <label class="s">Zoom<input type="range" id="zoom" min="0" max="100" value="0"><output id="zoomO"></output></label>
-    <div class="row"><button class="sm" id="rot">Rotate</button><button class="sm" id="flip">Mirror (selfies)</button><button class="sm" id="center">Re-center</button></div>
+    <div class="row"><button class="sm" id="rot">Rotate</button><button class="sm" id="flip">Mirror</button><button class="sm" id="center">Re-center</button></div>
   </fieldset>
   <fieldset><legend>Background</legend>
     <div class="seg" id="bg"><button data-v="keep">Keep</button><button data-v="remove">Remove</button></div>
-    <p class="warn">Heads up: automatic background removal doesn't always work. If it misses a spot or takes too much, fix it with Erase and Restore.</p>
-    <div id="tools" hidden style="display:grid;gap:12px">
+    <p class="warn">Automatic background removal doesn&#39;t always work. Fix misses with Erase and Restore.</p>
+    <div id="tools" hidden>
       <div class="seg" id="tool"><button data-v="move">Move</button><button data-v="erase">Erase</button><button data-v="restore">Restore</button></div>
-      <label class="s">Brush size<input type="range" id="brush" min="1" max="30" value="8"><output id="brushO"></output></label>
-      <div class="row"><button class="sm" id="undo">Undo brush</button></div>
+      <div class="br"><label class="s">Brush<input type="range" id="brush" min="1" max="30" value="8"><output id="brushO"></output></label><button class="sm" id="undo">Undo</button></div>
     </div>
   </fieldset>
   <fieldset><legend>Picture</legend>
@@ -112,10 +124,8 @@
     <label class="l">Facing you<select id="side"><option value="raised" selected>Raised side, sharpest</option><option value="flat">Flat side, softer</option></select></label>
     <div class="row"><button class="sm" id="reset">Reset settings</button></div>
   </div></details>
-  <dl><div><dt>Size</dt><dd id="oSize"></dd></div><div><dt>Thickest point</dt><dd id="oT"></dd></div><div><dt>Resin, no supports</dt><dd id="oV"></dd></div><div><dt>STL file</dt><dd id="oF"></dd></div></dl>
-  <button class="btn" id="save">Download STL</button>
-  <p class="note">The print matches this preview when the side set under Print settings faces you, with the light behind it. If words read backwards here, press Mirror.</p>
-  <p class="note">Photos stay in your browser. Nothing is uploaded.</p>
+  </div><div class="end"><button class="btn" id="save">Download STL</button>
+  <p class="fine">5 x 7 in. Words backwards? Press Mirror. Photos stay in your browser.</p></div>
 </aside>
 </div>
 </main>
@@ -175,9 +185,11 @@ function field(step){const p=place(),N=Math.round(p.W/step)+1,M=Math.round(p.H/s
   for(let i=0;i<T.length;i++)sum+=T[i];
   return{T,N,M,e,ey:p.H/(M-1),W:p.W,H:p.H,vol:sum/T.length*p.W*p.H/1000,p}}
 
+const fit=q=>{const b=$('panel'),w=Math.min(b.clientWidth,b.clientHeight*q);$('view').style.width=w+'px';$('view').style.height=w/q+'px'};
+new ResizeObserver(()=>fit($('view').width/$('view').height)).observe($('panel'));
 function draw(){queued=false;if(!src)return;const c=$('view'),paint=S.bg==='remove'&&S.tool!=='move',mode=paint?'photo':S.look;
   const f=field(.25),{T,N,M}=f,g=c.getContext('2d');if(c.width!==N||c.height!==M){c.width=N;c.height=M}
-  c.style.width=S.orient==='portrait'?'min(100%,430px)':'min(100%,680px)';$('stage').classList.toggle('dark',mode!=='on');c.classList.toggle('brush',paint);
+  fit(N/M);$('stage').classList.toggle('dark',mode!=='on');c.classList.toggle('brush',paint);
   if(mode==='photo'){const s=N/f.W,p=f.p,o=p.b*s;g.fillStyle='#0e0d0c';g.fillRect(0,0,N,M);g.save();g.beginPath();g.rect(o,o,p.w*s,p.h*s);g.clip();g.fillStyle='#ede2c8';g.fillRect(o,o,p.w*s,p.h*s);
     const r=[o+p.x0*s,o+p.y0*s,src.width*p.k*s,src.height*p.k*s];g.imageSmoothingQuality='high';g.drawImage(src,...r);
     if(S.bg==='remove'&&mask){const m=mk(N,M),q=m.getContext('2d');q.fillStyle='#c7352b';q.fillRect(...r);q.globalCompositeOperation='destination-out';q.drawImage(mask,...r);g.globalAlpha=.78;g.drawImage(m,0,0)}g.restore()}
