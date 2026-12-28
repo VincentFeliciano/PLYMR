@@ -68,9 +68,9 @@ a:focus-visible,button:focus-visible,.card:focus-visible{outline:3px solid var(-
 /* hero: Space Age tour poster. Photo in a rainbow arch rising from the stripe band */
 .hero{position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:end;gap:clamp(24px,4vw,60px);
   padding:clamp(36px,6vw,80px) clamp(16px,5vw,64px) 0;min-height:min(86vh,760px);overflow:hidden;isolation:isolate}
-/* small [P] step-and-repeat drifting in from the top-left corner */
+/* small [P] step-and-repeat across the whole hero, fading into the bottom-right corner */
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(patterns/site-p-teal.svg) 0 0/52px 104px;
-  -webkit-mask:radial-gradient(70% 80% at 0 0,#000,transparent 75%);mask:radial-gradient(70% 80% at 0 0,#000,transparent 75%);opacity:.7}
+  -webkit-mask:linear-gradient(to bottom right,#000 35%,transparent 100%);mask:linear-gradient(to bottom right,#000 35%,transparent 100%);opacity:.7}
 .hero-copy{align-self:center;padding-bottom:clamp(40px,6vw,80px)}
 .kicker{margin:0 0 16px;font:600 clamp(15px,1.6vw,18px) var(--body);color:var(--orange)}
 .hero h1{font:400 clamp(50px,8vw,104px)/.98 var(--slab);color:var(--mustard);text-shadow:3px 3px 0 var(--red)}
