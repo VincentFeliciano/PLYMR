@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free lithophane maker | PLYMR</title>
+<meta name="description" content="Turn a photo into a 5 x 7 in lithophane STL, free. Frame it, preview it lit from behind, and download the file to print at home.">
+<meta property="og:title" content="Free lithophane maker from PLYMR">
+<meta property="og:description" content="Turn a photo into a 5 x 7 in lithophane STL, free. Frame it, preview it lit from behind, and download the file to print at home.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://plymrco.com/lithophane/">
+<meta property="og:image" content="https://plymrco.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://plymrco.com/lithophane/">
+<link rel="icon" href="../favicon.ico?v=p2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png?v=p2">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=p2">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=litho3">
+<style>[hidden]{display:none!important}:where(.mk) :is(button,input,select){font:inherit;color:inherit}
+.mk-head{display:flex;flex-wrap:wrap;align-items:end;gap:8px 26px;padding-block:clamp(24px,3.4vw,44px) 22px}
+.mk-head h1{margin:0;font:400 clamp(34px,5vw,60px)/1 var(--slab);color:var(--mustard);text-shadow:3px 3px 0 var(--red)}
+.mk-head p{margin:0;max-width:56ch}
+.mk{display:grid;grid-template-columns:minmax(0,1fr) 400px}
+#stage{position:relative;overflow:clip;padding:26px 20px;background:repeating-conic-gradient(from 0deg at 50% 46%,#22403f 0 6deg,var(--deep) 6deg 12deg)}
+.st{position:sticky;top:104px;display:flex;flex-direction:column;align-items:center;gap:18px}
+#stage.over{box-shadow:inset 0 0 0 6px var(--mustard)}
+#panel{position:relative;line-height:0;width:100%;display:grid;justify-items:center}
+#panel::before{content:"";position:absolute;inset:-16%;background:radial-gradient(closest-side,#f8c51a88,#f8c51a22 60%,transparent);pointer-events:none}
+.dark #panel::before{opacity:0}
+#view{position:relative;display:block;max-width:100%;touch-action:none;cursor:grab;box-shadow:0 14px 30px #0008}
+#view.brush{cursor:crosshair}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;border:2px solid var(--cream);border-radius:999px;overflow:hidden;background:var(--ink)}
+.seg button{flex:1;min-height:42px;padding:0 15px;border:0;background:none;cursor:pointer;font-weight:600;font-size:16px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--mustard);color:var(--ink)}
+.seg button:focus-visible{outline-offset:-4px}
+#hint{margin:0;font-size:16px;text-align:center}
+
+.mk aside{background:var(--ink);padding:20px 22px 26px;display:grid;gap:20px;align-content:start}
+.mk .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:0 22px;border:2px solid var(--mustard);border-radius:999px;background:var(--mustard);color:var(--ink);font-weight:700;font-size:18px;cursor:pointer;text-align:center}
+.mk .btn:hover{background:var(--paper);border-color:var(--paper)}.mk .btn:disabled{opacity:.5;cursor:default}
+.sm{min-height:42px;padding:0 15px;border:2px solid var(--cream);border-radius:999px;background:none;font-weight:600;font-size:16px;cursor:pointer}.sm:hover{background:var(--cream);color:var(--ink)}.sm:disabled{opacity:.4}
+#file{position:absolute;opacity:0;width:1px;height:1px}#file:focus-visible+label{outline:3px solid var(--mustard);outline-offset:3px}
+.mk fieldset{border:0;margin:0;padding:0;display:grid;gap:12px}
+.mk legend{padding:0;margin-bottom:10px;font:400 20px var(--slab);color:var(--mustard)}
+.s{display:grid;grid-template-columns:112px 1fr 62px;gap:10px;align-items:center;min-height:36px}.s output{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.mk input[type=range]{width:100%;accent-color:var(--mustard);height:30px;margin:0}
+.mk select{width:100%;min-height:44px;padding:0 12px;border:2px solid var(--cream);border-radius:8px;background:var(--coal)}
+.l{display:grid;grid-template-columns:112px 1fr;gap:10px;align-items:center}
+#msg{margin:0;padding:10px 14px;border-radius:6px;background:var(--red);color:#fff}#msg.info{background:var(--teal)}
+.mk dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;padding:14px 16px;border-radius:6px;background:var(--paper);color:var(--ink)}
+.mk dl div{display:grid}.mk dt{font-size:15px}.mk dd{margin:0;font-weight:700;font-size:18px}
+.note{margin:0;font-size:15px}.mk summary{cursor:pointer;font:400 20px var(--slab);color:var(--mustard);min-height:36px}details>div{display:grid;gap:12px;padding-top:8px}
+@media(max-width:860px){.mk{grid-template-columns:minmax(0,1fr)}#stage{min-height:0}.mk aside{padding-inline:max(16px,4vw)}}
+.warn{margin:0;padding:10px 14px;border-left:0;border-radius:6px;background:var(--coal);font-size:15px}
+</style>
+</head>
+<body>
+<div class="stripes top" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<header class="nav">
+  <a class="brand" href="../" aria-label="PLYMR home"><img src="../assets/logo-yellow.png" alt="PLYMR" width="390" height="138"></a>
+  <nav>
+    <a href="../#buy">Buy STLs</a>
+    <a href="../#gallery">Gallery</a>
+    <a href="../#lithophanes">Lithophanes</a>
+    <a href="../#custom">Custom</a>
+    <a href="../#contact">Contact</a>
+  </nav>
+  <a class="btn small" href="https://www.etsy.com/shop/PLYMR" target="_blank" rel="noopener">Shop on Etsy</a>
+</header>
+<main id="top">
+<div class="wrap mk-head"><h1>Free lithophane maker</h1><p>Turn a photo into a 5 x 7 in (127 x 178 mm) panel that shows its picture when it's lit from behind. Download the STL and print it at home.</p></div>
+<div class="mk">
+<section id="stage" aria-label="Preview">
+  <div class="st"><div class="seg" id="look"><button data-v="on" aria-pressed="true">Light on</button><button data-v="off" aria-pressed="false">Light off</button><button data-v="photo" aria-pressed="false">Photo</button></div>
+  <div id="panel"><canvas id="view" width="712" height="508" role="img" aria-label="Lithophane preview"></canvas></div>
+  <p id="hint">Sample picture. Choose a photo to start.</p></div>
+</section>
+<aside>
+  <div><input type="file" id="file" accept="image/*"><label class="btn" for="file">Choose photo</label></div>
+  <p id="msg" role="status" hidden></p>
+  <fieldset><legend>Framing</legend>
+    <div class="seg" id="orient"><button data-v="portrait">Portrait</button><button data-v="landscape">Landscape</button></div>
+    <label class="s">Zoom<input type="range" id="zoom" min="0" max="100" value="0"><output id="zoomO"></output></label>
+    <div class="row"><button class="sm" id="rot">Rotate</button><button class="sm" id="flip">Mirror (selfies)</button><button class="sm" id="center">Re-center</button></div>
+  </fieldset>
+  <fieldset><legend>Background</legend>
+    <div class="seg" id="bg"><button data-v="keep">Keep</button><button data-v="remove">Remove</button></div>
+    <p class="warn">Heads up: automatic background removal doesn't always work. If it misses a spot or takes too much, fix it with Erase and Restore.</p>
+    <div id="tools" hidden style="display:grid;gap:12px">
+      <div class="seg" id="tool"><button data-v="move">Move</button><button data-v="erase">Erase</button><button data-v="restore">Restore</button></div>
+      <label class="s">Brush size<input type="range" id="brush" min="1" max="30" value="8"><output id="brushO"></output></label>
+      <div class="row"><button class="sm" id="undo">Undo brush</button></div>
+    </div>
+  </fieldset>
+  <fieldset><legend>Picture</legend>
+    <label class="s">Brightness<input type="range" id="bright" min="-50" max="50" value="0"><output id="brightO"></output></label>
+    <label class="s">Contrast<input type="range" id="contrast" min="-50" max="50" value="0"><output id="contrastO"></output></label>
+    <label class="s">Detail<input type="range" id="detail" min="0" max="100" value="45"><output id="detailO"></output></label>
+  </fieldset>
+  <details><summary>Print settings</summary><div>
+    <label class="s">Thinnest<input type="range" id="tmin" min="0.4" max="1.6" step="0.1" value="0.8"><output id="tminO"></output></label>
+    <label class="s">Thickest<input type="range" id="tmax" min="2" max="5" step="0.1" value="3"><output id="tmaxO"></output></label>
+    <label class="s">Border<input type="range" id="border" min="0" max="10" step="0.5" value="3"><output id="borderO"></output></label>
+    <label class="l">Mesh<select id="res"><option value="0.25">Light, 0.25 mm</option><option value="0.15" selected>Standard, 0.15 mm</option><option value="0.1">Fine, 0.1 mm</option></select></label>
+    <label class="l">Position<select id="pose"><option value="up" selected>Standing up</option><option value="flat">Lying flat</option></select></label>
+    <label class="l">Facing you<select id="side"><option value="raised" selected>Raised side, sharpest</option><option value="flat">Flat side, softer</option></select></label>
+    <div class="row"><button class="sm" id="reset">Reset settings</button></div>
+  </div></details>
+  <dl><div><dt>Size</dt><dd id="oSize"></dd></div><div><dt>Thickest point</dt><dd id="oT"></dd></div><div><dt>Resin, no supports</dt><dd id="oV"></dd></div><div><dt>STL file</dt><dd id="oF"></dd></div></dl>
+  <button class="btn" id="save">Download STL</button>
+  <p class="note">The print matches this preview when the side set under Print settings faces you, with the light behind it. If words read backwards here, press Mirror.</p>
+  <p class="note">Photos stay in your browser. Nothing is uploaded.</p>
+</aside>
+</div>
+</main>
+<footer>
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap foot">
+    <a href="../"><img src="../assets/logo-yellow.png" alt="PLYMR home" width="195" height="69"></a>
+    <p>&copy; 2026 PLYMR &middot; Made by <a href="https://vincentfeliciano.github.io/yellowbrick" target="_blank" rel="noopener">Yellow Brick</a></p>
+  </div>
+</footer>
+<script src="ort.wasm.min.js" defer></script>
+<script>
+{
+const $=i=>document.getElementById(i),mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const A=127,B=177.8,FL=.13,IDS=['bright','contrast','detail','tmin','tmax','border','res','pose','side','brush'];
+const S={look:'on',orient:'landscape',bg:'keep',tool:'move'},V={x:.5,y:.5};
+let src=null,mask=null,name='sample',sample=true,undo=[],job=0,busy=false,sess=null,queued=false;
+const defs={};IDS.forEach(i=>defs[i]=$(i).value);
+try{const o=JSON.parse(localStorage.getItem('litho1')||'{}');IDS.forEach(i=>{if(i in o)$(i).value=o[i]})}catch(e){}
+const keep=()=>{try{localStorage.setItem('litho1',JSON.stringify(Object.fromEntries(IDS.map(i=>[i,$(i).value]))))}catch(e){}};
+const n=i=>+$(i).value,tick=()=>new Promise(r=>setTimeout(r));
+const say=(t,info)=>{$('msg').hidden=!t;$('msg').textContent=t||'';$('msg').className=info?'info':''};
+const dims=()=>S.orient==='portrait'?[A,B]:[B,A];
+
+// photo -> panel. scale = panel mm per photo pixel
+function place(){const [W,H]=dims(),b=n('border'),w=W-2*b,h=H-2*b,co=Math.max(w/src.width,h/src.height),ct=Math.min(w/src.width,h/src.height),z=n('zoom');
+  const k=z>=0?co*Math.pow(4,z/100):co*Math.pow(ct/co,-z/100);
+  const lim=(v,p,q)=>{const e=q/2/(p*k);return e>=.5?Math.min(e,Math.max(1-e,v)):Math.min(1-e,Math.max(e,v))};
+  V.x=lim(V.x,src.width,w);V.y=lim(V.y,src.height,h);
+  return{W,H,b,w,h,k,x0:w/2-V.x*src.width*k,y0:h/2-V.y*src.height*k}}
+function sampleTo(im,p,cw,ch){const c=mk(cw,ch),g=c.getContext('2d',{willReadFrequently:true}),s=cw/p.w,sy=ch/p.h;g.imageSmoothingQuality='high';
+  let i=im,f=p.k*s;while(f<.5&&i.width>2){const h=mk(i.width>>1,i.height>>1);h.getContext('2d').drawImage(i,0,0,h.width,h.height);i=h;f*=2}
+  g.drawImage(i,p.x0*s,p.y0*sy,im.width*p.k*s,im.height*p.k*sy);return g.getImageData(0,0,cw,ch).data}
+function box(a,w,h,r){const t=new Float32Array(a.length),d=2*r+1;
+  for(let y=0;y<h;y++){const o=y*w;let s=a[o]*(r+1);for(let i=1;i<=r;i++)s+=a[o+Math.min(i,w-1)];
+    for(let x=0;x<w;x++){t[o+x]=s/d;s+=a[o+Math.min(x+r+1,w-1)]-a[o+Math.max(x-r,0)]}}
+  const u=new Float32Array(a.length),s=new Float32Array(w);for(let x=0;x<w;x++)s[x]=t[x]*(r+1);
+  for(let i=1;i<=r;i++){const o=Math.min(i,h-1)*w;for(let x=0;x<w;x++)s[x]+=t[o+x]}
+  for(let y=0;y<h;y++){const o=y*w,p=Math.min(y+r+1,h-1)*w,q=Math.max(y-r,0)*w;for(let x=0;x<w;x++){u[o+x]=s[x]/d;s[x]+=t[p+x]-t[q+x]}}
+  return u}
+const blur=(a,w,h,s)=>{const r=Math.max(1,Math.round(s));return box(box(a,w,h,r),w,h,r)};
+
+// thickness map in mm, one value per mesh vertex
+function field(step){const p=place(),N=Math.round(p.W/step)+1,M=Math.round(p.H/step)+1,e=p.W/(N-1),b=Math.round(p.b/e),w=N-2*b,h=M-2*b,L=w*h;
+  const d=sampleTo(src,p,w,h),md=S.bg==='remove'&&mask?sampleTo(mask,p,w,h):d,g=new Float32Array(L),a=new Float32Array(L),cut=S.bg==='remove';
+  for(let i=0,j=0;i<L;i++,j+=4){a[i]=Math.min(md[j+3],d[j+3])/255;const y=(.2126*(d[j]/255)**2.2+.7152*(d[j+1]/255)**2.2+.0722*(d[j+2]/255)**2.2);g[i]=y>.008856?1.16*Math.cbrt(y)-.16:9.033*y}
+  const ga=new Float32Array(L);for(let i=0;i<L;i++)ga[i]=g[i]*a[i];
+  const B1=blur(ga,w,h,5/e),A1=blur(a,w,h,5/e),dt=n('detail')/100;
+  for(let i=0;i<L;i++)if(a[i]>.02)g[i]+=dt*.7*(g[i]-B1[i]/Math.max(A1[i],.02));
+  const hs=new Uint32Array(1024);let tot=0;for(let i=0;i<L;i++)if(a[i]>.8){hs[Math.max(0,Math.min(1023,(g[i]+.25)*680|0))]++;tot++}
+  const pc=q=>{let s=0;for(let i=0;i<1024;i++){s+=hs[i];if(s>=tot*q)return i/680-.25}return 1};
+  let lo=pc(.01),hi=pc(.99);if(!tot||hi-lo<.02){lo=0;hi=1}
+  const gm=Math.pow(2,-n('bright')/40),ct=Math.pow(2,n('contrast')/40),top=cut?.88:1;
+  for(let i=0;i<L;i++){let v=Math.pow(Math.max(0,Math.min(1,(g[i]-lo)/(hi-lo))),gm);v=Math.max(0,Math.min(1,.5+(v-.5)*ct));g[i]=(FL+(top-FL)*v)*a[i]+1-a[i]}
+  const B2=blur(g,w,h,.2/e),sh=dt*1.1,t0=n('tmin'),t1=n('tmax'),T=new Float32Array(N*M).fill(t1+(b?.6:0)),lf=Math.log(FL);let sum=0;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,v=Math.max(FL,Math.min(1,g[i]+sh*(g[i]-B2[i])));T[(y+b)*N+x+b]=t0+(t1-t0)*Math.log(v)/lf}
+  for(let i=0;i<T.length;i++)sum+=T[i];
+  return{T,N,M,e,ey:p.H/(M-1),W:p.W,H:p.H,vol:sum/T.length*p.W*p.H/1000,p}}
+
+function draw(){queued=false;if(!src)return;const c=$('view'),paint=S.bg==='remove'&&S.tool!=='move',mode=paint?'photo':S.look;
+  const f=field(.25),{T,N,M}=f,g=c.getContext('2d');if(c.width!==N||c.height!==M){c.width=N;c.height=M}
+  c.style.width=S.orient==='portrait'?'min(100%,430px)':'min(100%,680px)';$('stage').classList.toggle('dark',mode!=='on');c.classList.toggle('brush',paint);
+  if(mode==='photo'){const s=N/f.W,p=f.p,o=p.b*s;g.fillStyle='#0e0d0c';g.fillRect(0,0,N,M);g.save();g.beginPath();g.rect(o,o,p.w*s,p.h*s);g.clip();g.fillStyle='#ede2c8';g.fillRect(o,o,p.w*s,p.h*s);
+    const r=[o+p.x0*s,o+p.y0*s,src.width*p.k*s,src.height*p.k*s];g.imageSmoothingQuality='high';g.drawImage(src,...r);
+    if(S.bg==='remove'&&mask){const m=mk(N,M),q=m.getContext('2d');q.fillStyle='#c7352b';q.fillRect(...r);q.globalCompositeOperation='destination-out';q.drawImage(mask,...r);g.globalAlpha=.78;g.drawImage(m,0,0)}g.restore()}
+  else{const im=g.createImageData(N,M),D=im.data,t0=n('tmin'),k=-Math.log(FL)/(n('tmax')-t0),on=mode==='on';
+    for(let y=0,i=0,j=0;y<M;y++)for(let x=0;x<N;x++,i++,j+=4){let R,G,Bl;
+      if(on){const l=Math.exp(-k*(T[i]-t0));R=255*l;G=238*l;Bl=205*l}
+      else{const gx=(T[i+(x<N-1?1:0)]-T[i-(x?1:0)])/f.e/2,gy=(T[i+(y<M-1?N:0)]-T[i-(y?N:0)])/f.e/2,s=Math.max(.1,Math.min(1,(.8+.3*gx+.3*gy)/Math.sqrt(1+gx*gx+gy*gy)));R=238*s;G=234*s;Bl=222*s}
+      D[j]=R;D[j+1]=G;D[j+2]=Bl;D[j+3]=255}
+    g.putImageData(im,0,0)}
+  stats(f)}
+const tris=(N,M)=>2*(N-1)*(M-1)+6*(N+M-2);
+function stats(f){const r=n('res'),N=Math.round(f.W/r)+1,M=Math.round(f.H/r)+1;
+  $('oSize').textContent=(S.orient==='portrait'?'127 x 178':'178 x 127')+' mm';$('oT').textContent=(n('tmax')+(n('border')?.6:0)).toFixed(1)+' mm';$('oV').textContent=Math.round(f.vol)+' ml';$('oF').textContent='About '+Math.round((84+50*tris(N,M))/1e6)+' MB'}
+function upd(){const z=n('zoom');$('zoomO').textContent=z===0?'Fill':z<0?'Fit '+-z+'%':Math.pow(4,z/100).toFixed(1)+'x';
+  for(const i of['bright','contrast','detail'])$(i+'O').textContent=$(i).value;for(const i of['tmin','tmax','border','brush'])$(i+'O').textContent=$(i).value+' mm';
+  for(const k of['look','orient','bg','tool'])for(const b of $(k).children)b.setAttribute('aria-pressed',b.dataset.v===S[k]);
+  $('tools').hidden=S.bg!=='remove';$('undo').disabled=!undo.length;
+  $('hint').textContent=sample?'Sample picture. Choose a photo to start.':S.bg==='remove'&&S.tool!=='move'?'Red areas are removed. Paint to '+S.tool+'.':'Drag to move the photo. Scroll to zoom.';
+  if(!queued){queued=true;requestAnimationFrame(draw)}}
+
+// photo loading
+function setSrc(im,w,h,nm,isS){const k=Math.min(1,2600/Math.max(w,h));src=mk(Math.round(w*k),Math.round(h*k));const g=src.getContext('2d');g.imageSmoothingQuality='high';g.fillStyle='#fff';g.fillRect(0,0,src.width,src.height);g.drawImage(im,0,0,src.width,src.height);
+  mask=null;undo=[];job++;name=nm;sample=!!isS;V.x=V.y=.5;$('zoom').min=-100;$('zoom').value=0;S.orient=w>h?'landscape':'portrait';S.tool='move'}
+async function load(f){if(!f)return;if(busy)return;say('');
+  try{const url=URL.createObjectURL(f),im=new Image();im.src=url;await im.decode();setSrc(im,im.naturalWidth,im.naturalHeight,(f.name||'photo').replace(/\.[^.]*$/,'').replace(/[^\p{L}\p{N} ._-]+/gu,'-').trim()||'photo');URL.revokeObjectURL(url);
+    if(Math.min(im.naturalWidth,im.naturalHeight)<700)say('This photo is small ('+im.naturalWidth+' x '+im.naturalHeight+' px), so it may look soft at 5 x 7. Use the original file if you can.',1);
+    upd();if(S.bg==='remove')cutout()}
+  catch(e){say(/hei[cf]/i.test(f.type+f.name)?"This browser can't open HEIC photos. Save it as a JPG first, then choose it again.":"That file couldn't be opened as a photo. Try a JPG or PNG.")}}
+$('file').onchange=e=>{load(e.target.files[0]);e.target.value=''};
+addEventListener('paste',e=>{const f=[...e.clipboardData.files].find(f=>f.type.startsWith('image/'));if(f)load(f)});
+for(const t of['dragenter','dragover'])addEventListener(t,e=>{e.preventDefault();$('stage').classList.add('over')});
+for(const t of['dragleave','drop'])addEventListener(t,e=>{e.preventDefault();$('stage').classList.remove('over')});
+addEventListener('drop',e=>load(e.dataTransfer.files[0]));
+
+// background removal, on this computer
+async function getSession(){if(sess)return sess;if(!self.ort)throw Error('runtime');
+  const files=['model-00.bin','model-01.bin','ort.bin'],TOT=55419061;let got=0;
+  const bufs=[];for(const f of files){const r=await fetch(f);if(!r.ok)throw Error(f+' '+r.status);const rd=r.body.getReader(),cs=[];for(;;){const{done,value}=await rd.read();if(done)break;cs.push(value);got+=value.length;say('Loading background remover (first time only): '+Math.min(99,Math.round(got/TOT*100))+'%',1)}bufs.push(new Uint8Array(await new Blob(cs).arrayBuffer()))}
+  const m=new Uint8Array(bufs[0].length+bufs[1].length);m.set(bufs[0]);m.set(bufs[1],bufs[0].length);
+  ort.env.wasm.numThreads=1;ort.env.wasm.wasmBinary=bufs[2].buffer;ort.env.wasm.wasmPaths={mjs:new URL('ort-wasm-simd-threaded.mjs',location.href).href};
+  return sess=await ort.InferenceSession.create(m,{executionProviders:['wasm']})}
+async function cutout(){if(!src||busy)return;busy=true;$('save').disabled=true;const me=job;
+  try{const s=await getSession();say('Removing the background...',1);await tick();await tick();
+    const q=320,c=mk(q,q),g=c.getContext('2d');let i=src;while(i.width>q*2&&i.height>q*2){const h=mk(i.width>>1,i.height>>1);h.getContext('2d').drawImage(i,0,0,h.width,h.height);i=h}
+    g.imageSmoothingQuality='high';g.drawImage(i,0,0,q,q);const d=g.getImageData(0,0,q,q).data,x=new Float32Array(3*q*q);let mx=1;for(let k=0;k<d.length;k++)if(k%4<3&&d[k]>mx)mx=d[k];
+    for(let k=0;k<q*q;k++)for(let ch=0;ch<3;ch++)x[ch*q*q+k]=(d[k*4+ch]/mx-[.485,.456,.406][ch])/[.229,.224,.225][ch];
+    const out=(await s.run({[s.inputNames[0]]:new ort.Tensor('float32',x,[1,3,q,q])}))[s.outputNames[0]].data;
+    let lo=1e9,hi=-1e9;for(let k=0;k<q*q;k++){lo=Math.min(lo,out[k]);hi=Math.max(hi,out[k])}
+    const lowC=mk(q,q),lg=lowC.getContext('2d'),li=lg.createImageData(q,q);for(let k=0;k<q*q;k++){li.data[k*4]=li.data[k*4+1]=li.data[k*4+2]=255*(out[k]-lo)/(hi-lo||1);li.data[k*4+3]=255}lg.putImageData(li,0,0);
+    if(me===job){mask=refine(lowC);undo=[];say('')}
+  }catch(e){console.error(e);if(me===job){mask=mk(src.width,src.height);const g=mask.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,mask.width,mask.height);S.tool='erase';say("Automatic removal didn't load here. You can still paint the background out with Erase.")}}
+  busy=false;$('save').disabled=false;upd()}
+// guided filter: snaps the small mask to the photo's real edges
+function refine(low){const k=Math.min(1,1300/Math.max(src.width,src.height)),w=Math.round(src.width*k),h=Math.round(src.height*k),L=w*h,rd=im=>{const c=mk(w,h),g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,0,0,w,h);return g.getImageData(0,0,w,h).data};
+  const d=rd(src),m=rd(low),I=new Float32Array(L),P=new Float32Array(L);for(let i=0;i<L;i++){I[i]=(.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2])/255;P[i]=m[i*4]/255}
+  const r=Math.max(2,Math.round(w/200)),mul=(a,b)=>a.map((v,i)=>v*b[i]),mI=box(I,w,h,r),mP=box(P,w,h,r),II=box(mul(I,I),w,h,r),IP=box(mul(I,P),w,h,r),a=new Float32Array(L),b=new Float32Array(L);
+  for(let i=0;i<L;i++){a[i]=(IP[i]-mI[i]*mP[i])/(II[i]-mI[i]*mI[i]+4e-4);b[i]=mP[i]-a[i]*mI[i]}
+  const ma=box(a,w,h,r),mb=box(b,w,h,r),c=mk(w,h),g=c.getContext('2d'),im=g.createImageData(w,h);
+  for(let i=0;i<L;i++){let v=(ma[i]*I[i]+mb[i]-.25)/.5;v=v<0?0:v>1?1:v;im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=255;im.data[i*4+3]=255*v*v*(3-2*v)}
+  g.putImageData(im,0,0);const o=mk(src.width,src.height),og=o.getContext('2d');og.imageSmoothingQuality='high';og.drawImage(c,0,0,o.width,o.height);return o}
+
+// controls
+const seg=(k,f)=>$(k).onclick=e=>{const v=e.target.dataset.v;if(!v)return;S[k]=v;f&&f(v);upd()};
+seg('look',()=>{S.tool='move'});seg('orient');seg('tool');seg('bg',v=>{S.tool='move';if(v==='remove'&&!mask)cutout()});
+for(const i of[...IDS,'zoom'])$(i).oninput=()=>{keep();upd()};
+$('reset').onclick=()=>{IDS.forEach(i=>$(i).value=defs[i]);keep();upd()};
+$('center').onclick=()=>{V.x=V.y=.5;$('zoom').value=0;upd()};
+const bake=fn=>{if(busy)return;src=fn(src);if(mask)mask=fn(mask);undo=[];upd()};
+$('rot').onclick=()=>bake(c=>{const o=mk(c.height,c.width),g=o.getContext('2d');g.translate(o.width,0);g.rotate(Math.PI/2);g.drawImage(c,0,0);if(c===src){[V.x,V.y]=[1-V.y,V.x];S.orient=o.width>o.height?'landscape':'portrait'}return o});
+$('flip').onclick=()=>bake(c=>{const o=mk(c.width,c.height),g=o.getContext('2d');g.translate(o.width,0);g.scale(-1,1);g.drawImage(c,0,0);if(c===src)V.x=1-V.x;return o});
+const snap=()=>{const c=mk(mask.width,mask.height);c.getContext('2d').drawImage(mask,0,0);undo.push(c);if(undo.length>8)undo.shift()};
+$('undo').onclick=()=>{if(undo.length){mask=undo.pop();upd()}};
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&undo.length){e.preventDefault();$('undo').click()}});
+const cv=$('view'),ptr=new Map();let last=null,pinch=0;
+const mm=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*dims()[0],(e.clientY-r.top)/r.height*dims()[1]]};
+const toPhoto=q=>{const p=place();return[(q[0]-p.b-p.x0)/p.k,(q[1]-p.b-p.y0)/p.k,p.k]};
+function stroke(a,b){const p=toPhoto(a),q=toPhoto(b),g=mask.getContext('2d');g.save();g.globalCompositeOperation=S.tool==='erase'?'destination-out':'source-over';g.strokeStyle='#fff';g.lineCap='round';g.lineWidth=n('brush')/p[2];g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0]+.01,q[1]);g.stroke();g.restore()}
+const painting=()=>S.bg==='remove'&&mask&&S.tool!=='move'&&!busy;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,mm(e));last=mm(e);pinch=0;if(painting()&&ptr.size===1){snap();stroke(last,last);upd()}};
+cv.onpointermove=e=>{if(!ptr.has(e.pointerId))return;const q=mm(e);ptr.set(e.pointerId,q);
+  if(ptr.size===2){const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)$('zoom').value=n('zoom')+Math.log(d/pinch)/Math.log(4)*100;pinch=d}
+  else if(painting())stroke(last,q);else{const k=place().k;V.x-=(q[0]-last[0])/k/src.width;V.y-=(q[1]-last[1])/k/src.height}last=q;upd()};
+cv.onpointerup=cv.onpointercancel=e=>{ptr.delete(e.pointerId);pinch=0;last=[...ptr.values()][0]||null};
+cv.addEventListener('wheel',e=>{e.preventDefault();$('zoom').value=n('zoom')-Math.sign(e.deltaY)*4;upd()},{passive:false});
+
+// STL: relief on the front, flat back, closed sides
+async function stl(){const f=field(n('res')),{T,N,M,e,ey,H}=f;if($('side').value==='flat')for(let y=0;y<M;y++)T.subarray(y*N,y*N+N).reverse();const up=$('pose').value==='up',cnt=tris(N,M),buf=new ArrayBuffer(84+50*cnt),dv=new DataView(buf);
+  'PLYMR 5x7 lithophane'.split('').forEach((c,i)=>dv.setUint8(i,c.charCodeAt(0)));dv.setUint32(80,cnt,true);let o=84;
+  const P=(x,y,back)=>back===2?[f.W/2,H/2,0]:[x*e,H-y*ey,back?0:T[y*N+x]],R=up?p=>[p[0],-p[2],p[1]]:p=>p;
+  const tri=(a,b,c)=>{a=R(a);b=R(b);c=R(c);const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];let x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;const l=Math.hypot(x,y,z)||1;
+    for(const v of[x/l,y/l,z/l,a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2]]){dv.setFloat32(o,v,true);o+=4}o+=2};
+  for(let y=0;y<M-1;y++){for(let x=0;x<N-1;x++){const a=P(x,y),b=P(x+1,y),c=P(x,y+1),d=P(x+1,y+1);tri(a,c,b);tri(b,c,d)}if(y%60===0){say('Building the STL: '+Math.round(y/M*100)+'%',1);await tick()}}
+  const ring=[];for(let y=0;y<M-1;y++)ring.push([0,y]);for(let x=0;x<N-1;x++)ring.push([x,M-1]);for(let y=M-1;y>0;y--)ring.push([N-1,y]);for(let x=N-1;x>0;x--)ring.push([x,0]);
+  ring.forEach((r,i)=>{const s=ring[(i+1)%ring.length],a=P(...r),b=P(...s),c=P(...r,1),d=P(...s,1);tri(a,c,d);tri(a,d,b);tri(P(0,0,2),d,c)});
+  if(o!==buf.byteLength)throw Error('size');return new Blob([buf])}
+$('save').onclick=async()=>{if(busy)return;busy=true;$('save').disabled=true;const fn=name+'-5x7-lithophane.stl';
+  try{const b=await stl();
+    {const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+    say('Saved '+fn,1)}
+  catch(e){say('The STL could not be built. Try the Light mesh setting.')}
+  busy=false;$('save').disabled=false};
+
+// sample scene, so the tool opens working
+const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000" viewBox="0 0 280 200"><rect width="280" height="200" fill="#fbe6ab"/><circle cx="196" cy="52" r="22" fill="#fff"/><path d="M0 130 60 62 98 100 150 44 214 112 250 84 280 108V200H0Z" fill="#c98d45"/><path d="M150 44 128 68 144 64 154 74 166 62Z" fill="#fff"/><path d="M0 146Q80 112 150 140T280 128V200H0Z" fill="#8f4d1f"/><path d="M0 160H280V200H0Z" fill="#dcae5b"/><path d="M40 172h70M150 180h84M84 190h56" stroke="#fff3cf" stroke-width="3"/><path d="M12 166 32 106 52 166ZM44 166 58 126 72 166ZM214 166 234 102 254 166ZM246 166 260 124 274 166Z" fill="#2f170a"/></svg>';
+const im=new Image();im.onload=()=>{if(!src){setSrc(im,1400,1000,'sample',1);upd()}};im.src='data:image/svg+xml,'+encodeURIComponent(svg);
+S.bg='keep';upd();
+}
+</script>
+</body>
+</html>
