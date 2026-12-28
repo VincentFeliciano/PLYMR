@@ -128,6 +128,12 @@
         <p>Swappable Dwarven War Hammer</p>
         <a class="btn small payhip-buy-button" data-theme="none" data-product="X1KUJ" href="https://payhip.com/b/X1KUJ">Buy the STL</a>
       </article>
+      <article class="stl t">
+        <button class="stl-ph" type="button" data-open="csw80" aria-label="See 9 photos of Modular Weapon and Shield Pack"><img src="assets/stl/csw80.jpg" alt="Painted examples of the weapons and tower shield in the pack" width="720" height="960" loading="lazy" decoding="async"><span class="price">$5</span><span class="stl-count">Set of 10 STLs</span></button>
+        <h3><button class="stl-name" type="button" data-open="csw80">Modular Weapon and Shield Pack</button></h3>
+        <p>4 Swords, a Dragon Axe, 3 Staffs and a Tower Shield</p>
+        <a class="btn small payhip-buy-button" data-theme="none" data-product="csw80" href="https://payhip.com/b/csw80">Buy the STL</a>
+      </article>
       <article class="stl y">
         <button class="stl-ph" type="button" data-open="ZMyf1" aria-label="See the turntable and 7 photos of Shrine Walker"><img src="assets/print-iron-brute.jpg" alt="Shrine Walker miniature printed in grey resin" width="720" height="960" loading="lazy" decoding="async"><span class="price">$8</span><span class="stl-count">360&deg; + 7 photos</span></button>
         <h3><button class="stl-name" type="button" data-open="ZMyf1">Shrine Walker</button></h3>
@@ -550,7 +556,7 @@
       </article>
     </div>
     <div class="buy-foot">
-      <button class="btn" type="button" id="stl-more" aria-controls="stl-grid" aria-expanded="false">Show all 75 STL files</button>
+      <button class="btn" type="button" id="stl-more" aria-controls="stl-grid" aria-expanded="false">Show all 76 STL files</button>
       <p>Tap Buy the STL and you go straight to checkout. Your download link comes by email right after you pay.</p>
     </div>
   </div>
@@ -753,7 +759,7 @@
 <script src="app.js"></script>
 <script>
 (function(){var g=document.getElementById('stl-grid'),b=document.getElementById('stl-more');if(!g||!b)return;
-b.addEventListener('click',function(){var open=g.classList.toggle('is-short')===false;b.setAttribute('aria-expanded',open);b.textContent=open?'Show fewer':'Show all 75 STL files';if(!open)document.getElementById('buy').scrollIntoView({behavior:'smooth'});});})();
+b.addEventListener('click',function(){var open=g.classList.toggle('is-short')===false;b.setAttribute('aria-expanded',open);b.textContent=open?'Show fewer':'Show all 76 STL files';if(!open)document.getElementById('buy').scrollIntoView({behavior:'smooth'});});})();
 </script>
 <dialog class="stl-modal" id="stl-modal" aria-labelledby="stlm-h">
   <div class="stlm">
@@ -781,7 +787,7 @@ b.addEventListener('click',function(){var open=g.classList.toggle('is-short')===
 (function(){
 var dlg=document.getElementById('stl-modal');if(!dlg||!dlg.showModal)return;
 var cat=null,cur=null,idx=0,img=document.getElementById('stlm-img'),vid=document.getElementById('stlm-vid'),main=dlg.querySelector('.stlm-main'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,th=document.getElementById('stlm-thumbs');
-function load(){return cat?Promise.resolve(cat):fetch('assets/stl/catalog.json?v=6').then(function(r){return r.json()}).then(function(j){cat=j;return j})}
+function load(){return cat?Promise.resolve(cat):fetch('assets/stl/catalog.json?v=7').then(function(r){return r.json()}).then(function(j){cat=j;return j})}
 function isv(x){return /\.mp4/.test(x[0])}
 function show(i){var a=cur.i;idx=(i+a.length)%a.length;var v=isv(a[idx]);vid.pause();img.hidden=v;vid.hidden=!v;
 if(v){vid.poster=a[idx][0].replace('.mp4','.jpg');vid.src=a[idx][0];vid.width=a[idx][1];vid.height=a[idx][2];vid.setAttribute('aria-label',cur.n+' turning in a full circle');vid.controls=calm;if(!calm){var p=vid.play();if(p)p.catch(function(){vid.controls=true})}}
