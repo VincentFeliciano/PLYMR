@@ -385,3 +385,10 @@ dialog.stl-modal p.tag{margin:0 0 10px;font:600 15px var(--body)}
 .litho-card.tips li::before{content:"";position:absolute;left:0;top:.4em;width:14px;height:14px;border-radius:50%;background:var(--orange)}
 @media(max-width:900px){.litho-in{grid-template-columns:1fr}.litho-art{width:min(100%,480px)}.litho-more{grid-template-columns:1fr}}
 @media(max-width:480px){.litho-card dl div{grid-template-columns:1fr}}
+
+/* Turntable videos in the STL pop-up */
+.stlm-main video{max-width:100%;max-height:calc(92vh - 130px);width:100%;height:auto;border-radius:4px;background:#141210}
+.stlm-main [hidden]{display:none}
+.stlm-thumbs button{position:relative}
+.stlm-thumbs .is-spin::after{content:"360\00b0";position:absolute;inset:auto 4px 4px;border-radius:3px;background:var(--mustard);color:var(--ink);font:700 12px/18px var(--body)}
+@media (max-width:760px){.stlm-main video{max-height:58vh}}
