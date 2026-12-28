@@ -751,7 +751,7 @@ b.addEventListener('click',function(){var open=g.classList.toggle('is-short')===
 (function(){
 var dlg=document.getElementById('stl-modal');if(!dlg||!dlg.showModal)return;
 var cat=null,cur=null,idx=0,img=document.getElementById('stlm-img'),vid=document.getElementById('stlm-vid'),main=dlg.querySelector('.stlm-main'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,th=document.getElementById('stlm-thumbs');
-function load(){return cat?Promise.resolve(cat):fetch('assets/stl/catalog.json?v=4').then(function(r){return r.json()}).then(function(j){cat=j;return j})}
+function load(){return cat?Promise.resolve(cat):fetch('assets/stl/catalog.json?v=5').then(function(r){return r.json()}).then(function(j){cat=j;return j})}
 function isv(x){return /\.mp4/.test(x[0])}
 function show(i){var a=cur.i;idx=(i+a.length)%a.length;var v=isv(a[idx]);vid.pause();img.hidden=v;vid.hidden=!v;
 if(v){vid.poster=a[idx][0].replace('.mp4','.jpg');vid.src=a[idx][0];vid.width=a[idx][1];vid.height=a[idx][2];vid.setAttribute('aria-label',cur.n+' turning in a full circle');vid.controls=calm;if(!calm){var p=vid.play();if(p)p.catch(function(){vid.controls=true})}}
