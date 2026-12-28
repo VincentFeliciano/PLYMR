@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=shop6">
+<link rel="stylesheet" href="style.css?v=litho1">
 </head>
 <body>
 
@@ -33,6 +33,7 @@
   <nav>
     <a href="#buy">Buy STLs</a>
     <a href="#gallery">Gallery</a>
+    <a href="#lithophanes">Lithophanes</a>
     <a href="#custom">Custom</a>
     <a href="quote/">Get a quote</a>
     <a href="#contact">Contact</a>
@@ -561,6 +562,85 @@
   </div>
 </section>
 
+<section class="litho" id="lithophanes" aria-labelledby="litho-h">
+  <div class="wrap litho-in">
+    <figure class="litho-art">
+      <svg viewBox="0 0 520 440" role="img" aria-labelledby="litho-art-t">
+        <title id="litho-art-t">Illustration of a lithophane: a pale blank panel with the light off, and the same panel glowing with a mountain lake scene when lit from behind</title>
+        <defs>
+          <radialGradient id="lp-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f8c51a" stop-opacity=".75"/><stop offset=".55" stop-color="#f8c51a" stop-opacity=".22"/><stop offset="1" stop-color="#f8c51a" stop-opacity="0"/></radialGradient>
+          <linearGradient id="lp-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8dc"/><stop offset="1" stop-color="#f7cf6b"/></linearGradient>
+          <filter id="lp-off" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".2" intercept=".74"/><feFuncG type="linear" slope=".2" intercept=".72"/><feFuncB type="linear" slope=".2" intercept=".66"/></feComponentTransfer></filter>
+          <symbol id="lp-scene" viewBox="0 0 260 320">
+            <rect width="260" height="320" fill="url(#lp-sky)"/>
+            <circle cx="180" cy="88" r="34" fill="#fffbea"/>
+            <polygon points="0,210 60,130 100,170 150,100 210,175 260,140 260,320 0,320" fill="#e3a04a"/>
+            <path d="M0 250Q80 200 140 240T260 225V320H0Z" fill="#b8662a"/>
+            <rect y="262" width="260" height="58" fill="#f0be5e"/>
+            <path d="M40 280h60M140 292h80M70 304h50" stroke="#fbe3a1" stroke-width="4" stroke-linecap="round"/>
+            <g fill="#5a2b10"><polygon points="24,264 42,204 60,264"/><polygon points="52,264 68,222 84,264"/><polygon points="200,262 218,196 236,262"/><polygon points="226,262 240,222 254,262"/></g>
+          </symbol>
+          <clipPath id="lp-on-clip"><rect x="200" y="40" width="260" height="320" rx="18"/></clipPath>
+          <clipPath id="lp-off-clip"><rect x="40" y="170" width="170" height="210" rx="14"/></clipPath>
+        </defs>
+        <circle cx="330" cy="200" r="230" fill="url(#lp-glow)"/>
+        <g clip-path="url(#lp-on-clip)"><use href="#lp-scene" x="200" y="40" width="260" height="320"/></g>
+        <rect x="200" y="40" width="260" height="320" rx="18" fill="none" stroke="#0e0d0c" stroke-width="10"/>
+        <rect x="262" y="360" width="136" height="20" fill="#0e0d0c"/>
+        <rect x="228" y="378" width="204" height="24" rx="8" fill="#f8c51a" stroke="#0e0d0c" stroke-width="5"/>
+        <g transform="rotate(-9 125 275)">
+          <g clip-path="url(#lp-off-clip)"><use href="#lp-scene" x="40" y="170" width="170" height="210" filter="url(#lp-off)"/></g>
+          <rect x="40" y="170" width="170" height="210" rx="14" fill="none" stroke="#0e0d0c" stroke-width="8"/>
+          <rect x="70" y="392" width="110" height="34" rx="17" fill="#ede2c8"/>
+          <text x="125" y="415" text-anchor="middle" font-family="Jost,Futura,sans-serif" font-weight="700" font-size="17" fill="#0e0d0c">Light off</text>
+        </g>
+        <rect x="372" y="14" width="110" height="34" rx="17" fill="#c7352b"/>
+        <text x="427" y="37" text-anchor="middle" font-family="Jost,Futura,sans-serif" font-weight="700" font-size="17" fill="#f7f0dd">Light on</text>
+      </svg>
+      <div class="burst">Hold it<br>to the<br>light!</div>
+    </figure>
+    <div class="litho-copy">
+      <p class="tag">New: photo lithophanes</p>
+      <h2 id="litho-h">Your photo, hidden in light</h2>
+      <p class="litho-sub">A plain panel, until you light it from behind.</p>
+      <p>A lithophane is a thin 3D print made from your photo. Thicker spots block more light and thinner spots let more through, so the picture only appears when there's a light behind it.</p>
+      <ol class="litho-steps">
+        <li><b>Send your photo</b><span>Upload it on the quote form, with any notes about size or style.</span></li>
+        <li><b>We make the relief</b><span>We turn your photo into a 3D panel, with the picture carved into its thickness.</span></li>
+        <li><b>Printed and shipped</b><span>We print it and send it to you.</span></li>
+      </ol>
+      <div class="ctas">
+        <a class="btn" href="quote/?type=lithophane">Start a lithophane</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap litho-more">
+    <div class="litho-card goodfor">
+      <h3>Great for</h3>
+      <ul class="chips">
+        <li>Family photos</li><li>Pets</li><li>Weddings</li><li>Gifts</li><li>Keepsakes</li><li>Memorials</li>
+      </ul>
+    </div>
+    <div class="litho-card details">
+      <h3>The details</h3>
+      <dl>
+        <div><dt>Size</dt><dd>5 x 7 in (127 x 178 mm)</dd></div>
+        <div><dt>Shape</dt><dd>Flat panels, photo size</dd></div>
+        <div><dt>Turnaround</dt><dd>About one week</dd></div>
+      </dl>
+    </div>
+    <div class="litho-card tips">
+      <h3>Photo tips</h3>
+      <ul>
+        <li>Pick a sharp, well-lit photo.</li>
+        <li>One clear subject works best.</li>
+        <li>Faces should be in focus and not too small.</li>
+        <li>Send the original file, not a screenshot.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="busts" id="custom">
   <div class="wrap bust-in">
     <figure class="cameo"><img src="assets/custom-bust.jpg" alt="White resin memorial bust of a man in a flat cap" width="720" height="960" loading="lazy"></figure>
@@ -579,7 +659,6 @@
       <li><figure class="dark"><img src="assets/bust-story-model.jpg" alt="Digital 3D model of the same man as a bust on a round base" width="720" height="1012" loading="lazy"></figure><b>The 3D model</b><p>We turn the photos into a 3D model of the bust.</p></li>
       <li><figure class="dark"><img src="assets/bust-story-print.jpg" alt="The finished resin bust of the same smiling man" width="720" height="900" loading="lazy"></figure><b>The printed bust</b><p>We print it in smooth, high-detail resin and ship it unpainted.</p></li>
     </ol>
-    <figure class="wide"><img src="assets/bust-story-fedora.jpg" alt="Three resin busts of a man in a fedora, in front of the PLYMR resin printer" width="900" height="804" loading="lazy"><figcaption>Fresh off the printer: another set of memorial busts.</figcaption></figure>
   </div>
 </section>
 

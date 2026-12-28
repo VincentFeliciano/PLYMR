@@ -349,3 +349,39 @@ dialog.stl-modal .stlm-thumbs img{width:100%;height:100%;max-height:none}
 .stlm-info{font:400 16px/1.5 var(--body, inherit)}
 @media (max-width:760px){dialog.stl-modal .stlm-main img{max-height:58vh}}
 dialog.stl-modal p.tag{margin:0 0 10px;font:600 15px var(--body)}
+
+/* Photo lithophanes: deep teal sunburst with a warm glow */
+.litho{position:relative;overflow:hidden;padding:clamp(70px,9vw,120px) 0;color:var(--cream);
+  background:repeating-conic-gradient(from 0deg at 26% 46%,#22403f 0 6deg,var(--deep) 6deg 12deg)}
+.litho-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,70px);align-items:center}
+.litho-art{position:relative;margin:0;justify-self:center;width:min(100%,540px)}
+.litho-art svg{display:block;width:100%;height:auto}
+.litho .burst{top:-10px;left:-6px;right:auto;background:var(--mustard);transform:rotate(-10deg)}
+.litho .tag{background:var(--mustard);color:var(--ink)}
+.litho-copy h2{color:var(--mustard);font-size:clamp(38px,5.6vw,62px);text-shadow:3px 3px 0 var(--red);margin-bottom:6px}
+.litho-sub{margin:10px 0 16px;font:600 clamp(18px,2vw,22px) var(--body);color:var(--orange)}
+.litho-steps{display:grid;gap:12px;margin:24px 0 30px;padding:0;list-style:none;counter-reset:q}
+.litho-steps li{counter-increment:q;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;align-items:start}
+.litho-steps li::before{content:counter(q);grid-row:span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
+  background:var(--cream);color:var(--ink);font:400 20px var(--slab)}
+.litho-steps li:nth-child(2)::before{background:var(--orange);color:var(--paper)}
+.litho-steps li:nth-child(3)::before{background:var(--red);color:var(--paper)}
+.litho-steps b{font:400 21px/1.1 var(--slab);color:var(--paper);padding-top:2px}
+.litho-steps span{font-size:16px}
+.litho-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,24px);margin-top:clamp(56px,8vw,90px)}
+.litho-card{padding:26px 24px 22px;border-radius:6px;background:var(--paper);color:var(--ink)}
+.litho-card h3{font:400 clamp(24px,2.6vw,30px)/1.05 var(--slab);margin:0 0 16px}
+.litho-card.goodfor{background:var(--mustard)}
+.litho-card.goodfor .chips{margin:0}
+.litho-card.goodfor .chips li:nth-child(3n+2){background:var(--red);color:var(--paper)}
+.litho-card dl{margin:0;display:grid;gap:10px}
+.litho-card dl div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;padding-bottom:10px;border-bottom:2px dotted #cbbd9b}
+.litho-card dt{font-weight:700}
+.litho-card dd{margin:0}
+.litho-card.tips{background:var(--ink);color:var(--cream);box-shadow:inset 0 0 0 3px var(--mustard)}
+.litho-card.tips h3{color:var(--mustard)}
+.litho-card.tips ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.litho-card.tips li{position:relative;padding-left:26px}
+.litho-card.tips li::before{content:"";position:absolute;left:0;top:.4em;width:14px;height:14px;border-radius:50%;background:var(--orange)}
+@media(max-width:900px){.litho-in{grid-template-columns:1fr}.litho-art{width:min(100%,480px)}.litho-more{grid-template-columns:1fr}}
+@media(max-width:480px){.litho-card dl div{grid-template-columns:1fr}}
