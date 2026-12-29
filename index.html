@@ -134,6 +134,12 @@
         <p>4 Swords, a Dragon Axe, 3 Staffs and a Tower Shield</p>
         <a class="btn small payhip-buy-button" data-theme="none" data-product="csw80" href="https://payhip.com/b/csw80">Buy the STL</a>
       </article>
+      <article class="stl o">
+        <button class="stl-ph" type="button" data-open="DihXN" aria-label="See the turntable and 7 photos of Winged War Chaplain"><img src="assets/stl/DihXN.jpg" alt="Winged War Chaplain miniature, painted example" width="720" height="960" loading="lazy" decoding="async"><span class="price">$8</span><span class="stl-count">360&deg; + 7 photos</span></button>
+        <h3><button class="stl-name" type="button" data-open="DihXN">Winged War Chaplain</button></h3>
+        <p>Crowned Angel Knight with Greatsword</p>
+        <a class="btn small payhip-buy-button" data-theme="none" data-product="DihXN" href="https://payhip.com/b/DihXN">Buy the STL</a>
+      </article>
       <article class="stl y">
         <button class="stl-ph" type="button" data-open="ZMyf1" aria-label="See the turntable and 7 photos of Shrine Walker"><img src="assets/print-iron-brute.jpg" alt="Shrine Walker miniature printed in grey resin" width="720" height="960" loading="lazy" decoding="async"><span class="price">$8</span><span class="stl-count">360&deg; + 7 photos</span></button>
         <h3><button class="stl-name" type="button" data-open="ZMyf1">Shrine Walker</button></h3>
@@ -556,7 +562,7 @@
       </article>
     </div>
     <div class="buy-foot">
-      <button class="btn" type="button" id="stl-more" aria-controls="stl-grid" aria-expanded="false">Show all 76 STL files</button>
+      <button class="btn" type="button" id="stl-more" aria-controls="stl-grid" aria-expanded="false">Show all 77 STL files</button>
       <p>Tap Buy the STL and you go straight to checkout. Your download link comes by email right after you pay.</p>
     </div>
   </div>
@@ -759,7 +765,7 @@
 <script src="app.js"></script>
 <script>
 (function(){var g=document.getElementById('stl-grid'),b=document.getElementById('stl-more');if(!g||!b)return;
-b.addEventListener('click',function(){var open=g.classList.toggle('is-short')===false;b.setAttribute('aria-expanded',open);b.textContent=open?'Show fewer':'Show all 76 STL files';if(!open)document.getElementById('buy').scrollIntoView({behavior:'smooth'});});})();
+b.addEventListener('click',function(){var open=g.classList.toggle('is-short')===false;b.setAttribute('aria-expanded',open);b.textContent=open?'Show fewer':'Show all 77 STL files';if(!open)document.getElementById('buy').scrollIntoView({behavior:'smooth'});});})();
 </script>
 <dialog class="stl-modal" id="stl-modal" aria-labelledby="stlm-h">
   <div class="stlm">
@@ -787,7 +793,7 @@ b.addEventListener('click',function(){var open=g.classList.toggle('is-short')===
 (function(){
 var dlg=document.getElementById('stl-modal');if(!dlg||!dlg.showModal)return;
 var cat=null,cur=null,idx=0,img=document.getElementById('stlm-img'),vid=document.getElementById('stlm-vid'),main=dlg.querySelector('.stlm-main'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,th=document.getElementById('stlm-thumbs');
-function load(){return cat?Promise.resolve(cat):fetch('assets/stl/catalog.json?v=7').then(function(r){return r.json()}).then(function(j){cat=j;return j})}
+function load(){return cat?Promise.resolve(cat):fetch('assets/stl/catalog.json?v=8').then(function(r){return r.json()}).then(function(j){cat=j;return j})}
 function isv(x){return /\.mp4/.test(x[0])}
 function show(i){var a=cur.i;idx=(i+a.length)%a.length;var v=isv(a[idx]);vid.pause();img.hidden=v;vid.hidden=!v;
 if(v){vid.poster=a[idx][0].replace('.mp4','.jpg');vid.src=a[idx][0];vid.width=a[idx][1];vid.height=a[idx][2];vid.setAttribute('aria-label',cur.n+' turning in a full circle');vid.controls=calm;if(!calm){var p=vid.play();if(p)p.catch(function(){vid.controls=true})}}
