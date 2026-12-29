@@ -20,6 +20,10 @@
   #plymr-p svg{display:block;width:100%;height:100%;overflow:visible}
   #plymr-p .body{fill:var(--ink,#0e0d0c);stroke:var(--cream,#ede2c8);stroke-width:12;stroke-linejoin:miter}
   #plymr-p .eye{fill:var(--paper,#f7f0dd)}
+  #plymr-p .happy{display:none}
+  #plymr-p.joy .open{display:none}
+  #plymr-p.joy .happy{display:inline}
+  #plymr-p .lid,#plymr-p .mouth{fill:none;stroke:var(--paper,#f7f0dd);stroke-width:18;stroke-linecap:square;stroke-linejoin:miter}
   @media print{#plymr-p{display:none}}`;
   const st = document.createElement('style');
   st.textContent = css;
@@ -30,7 +34,8 @@
   el.setAttribute('aria-hidden', 'true');
   el.innerHTML = `<div class="pin"><svg viewBox="0 0 ${VW} ${VH}">
     <path class="body" d="M0 0H160C292 0 342 52 342 132C342 216 290 263 196 263H122V380H0Z"/>
-    <g class="eyes"><rect class="eye" x="58" y="86" width="45" height="95"/><rect class="eye" x="138" y="86" width="45" height="95"/></g>
+    <g class="eyes"><g class="open"><rect class="eye" x="58" y="86" width="45" height="95"/><rect class="eye" x="138" y="86" width="45" height="95"/></g>
+      <g class="happy"><path class="lid" d="M58 150L80.5 114L103 150M138 150L160.5 114L183 150"/><path class="mouth" d="M70 194Q125 244 180 194"/></g></g>
   </svg></div>`;
   document.body.appendChild(el);
   const pin = el.querySelector('.pin');
@@ -61,14 +66,35 @@
   const eye = { dx: 0, dy: 0, sy: 1 };
   let blinkUntil = 0, nextBlink = performance.now() + 2500;
   const blink = (t, ms = 130) => { blinkUntil = t + ms; };
+  // ---- click him: he squints, smiles and hops ----
+  let joyUntil = 0, hitAt = null, onJoy = null, hover = false;
+  const page = e => ({ x: e.clientX + scrollX, y: e.clientY + scrollY });
+  document.addEventListener('click', e => {
+    if (!hitAt) return;
+    const pt = page(e);
+    if (!hitAt(pt.x, pt.y)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    joyUntil = performance.now() + 1200;
+    if (onJoy) onJoy();
+  }, true);
+  addEventListener('mousemove', e => {
+    const pt = page(e);
+    const h = !!(hitAt && hitAt(pt.x, pt.y));
+    if (h !== hover) { hover = h; doc.style.cursor = h ? 'pointer' : ''; }
+  }, { passive: true });
+
   const drawEyes = (t, target) => {
     // target: {dx,dy,sy} wanted this frame
+    const joy = t < joyUntil;
+    el.classList.toggle('joy', joy);
+    if (joy) target = { dx: target.dx * 0.3, dy: Math.max(-30, Math.min(6, target.dy * 0.3)), sy: 1 };
     const k = calm ? 1 : 0.2;
     eye.dx += (target.dx - eye.dx) * k;
     eye.dy += (target.dy - eye.dy) * k;
     eye.sy += (target.sy - eye.sy) * k;
     if (!calm && t > nextBlink) { blink(t); nextBlink = t + 2200 + Math.random() * 4200; }
-    const sy = t < blinkUntil ? 0.08 : eye.sy;
+    const sy = t < blinkUntil && !joy ? 0.08 : eye.sy;
     const cy = EYE_CY + eye.dy;
     eyes.setAttribute('transform',
       `translate(${eye.dx.toFixed(1)} ${eye.dy.toFixed(1)}) translate(0 ${cy.toFixed(1)}) scale(1 ${sy.toFixed(3)}) translate(0 ${(-cy).toFixed(1)})`);
@@ -104,6 +130,8 @@
       y = r.top + scrollY - H + r.height * 0.12;
     }
     const com = { x: 0, y: 0 };
+    hitAt = (px, py) => px >= x && px <= x + W && py >= y && py <= y + H;
+    onJoy = () => { if (!calm && pin.animate) pin.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-22px)' }, { transform: 'translateY(0)' }], { duration: 480, delay: 180, easing: 'ease-out' }); };
     el.style.transform = `translate(${x}px,${y}px)`;
     pin.style.transform = '';
     const loop = t => {
@@ -135,7 +163,7 @@
   else start();
 
   function start() {
-    const { Engine, Bodies, Body, Composite, Bounds, Events } = M;
+    const { Engine, Bodies, Body, Composite, Bounds, Events, Query } = M;
     const engine = Engine.create({ enableSleeping: false });
     engine.gravity.y = 1;
     const world = engine.world;
@@ -293,6 +321,13 @@
         Body.setVelocity(p, { x: -Math.sign(a) * 0.6, y: -6.5 });
       }
     };
+
+    hitAt = (px, py) => state === 'live' && Query.point([p], { x: px, y: py }).length > 0;
+    onJoy = () => setTimeout(() => {
+      hopping = true;
+      Body.setVelocity(p, { x: p.velocity.x * 0.3, y: -8 });
+      Body.setAngularVelocity(p, 0);
+    }, 180);
 
     // ---- loop ----
     let prev = performance.now();
