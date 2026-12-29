@@ -159,6 +159,9 @@
 
     // ---- the page as a set of ledges ----
     let ledges = [], walls = [], sig = '';
+    // An invisible floor along the bottom of the screen, so the P never falls forever.
+    const catcher = Bodies.rectangle(0, -9999, 8000, 60, { isStatic: true, friction: 0.6, restitution: 0.2, collisionFilter: { category: GHOST, mask: PCAT } });
+    Composite.add(world, catcher);
     const pick = () => {
       const out = [];
       const add = (r, inset = 0) => {
@@ -239,12 +242,12 @@
         const vb = p.bounds;
         // fell behind above the screen: drop in from the top edge
         if (vb.max.y < y + navH() - 10) {
-          Body.setPosition(p, { x: p.position.x, y: y + navH() - H * 0.6 });
+          Body.setPosition(p, { x: aimX(), y: y + navH() - H * 0.6 });
           if (p.velocity.y < 2) Body.setVelocity(p, { x: p.velocity.x, y: 2 });
         }
         // scrolled back up past it: come back down from the top
         if (lastScrollDir < 0 && vb.min.y > y + innerHeight + 40) {
-          Body.setPosition(p, { x: Math.min(doc.clientWidth - W, Math.max(W, p.position.x)), y: y + navH() - H * 0.6 });
+          Body.setPosition(p, { x: aimX(), y: y + navH() - H * 0.6 });
           Body.setVelocity(p, { x: (Math.random() - 0.5) * 3, y: 2 });
           Body.setAngularVelocity(p, (Math.random() - 0.5) * 0.1);
         }
@@ -253,6 +256,18 @@
     }, { passive: true });
 
     // ---- bumps ----
+    // Count what the P is touching, so it only steers while in the air.
+    let contacts = 0;
+    const mine = pr => pr.bodyA.parent === p || pr.bodyB.parent === p;
+    Events.on(engine, 'collisionEnd', ev => { for (const pr of ev.pairs) if (mine(pr)) contacts = Math.max(0, contacts - 1); });
+    Events.on(engine, 'collisionStart', ev => { for (const pr of ev.pairs) if (mine(pr)) contacts++; });
+    // Where to fall: under the mouse (or the last tap), else the middle of the screen.
+    const aimX = () => {
+      const pt = lookPoint();
+      const x = pt ? pt.x : scrollX + doc.clientWidth / 2;
+      return Math.min(doc.clientWidth - W, Math.max(W, x));
+    };
+
     Events.on(engine, 'collisionStart', ev => {
       for (const pr of ev.pairs) {
         const hit = pr.bodyA.parent === p || pr.bodyB.parent === p;
@@ -290,6 +305,9 @@
 
       // switch ledges on and off around the line
       const L = line();
+      const floorTop = scrollY + innerHeight - 6;
+      Body.setPosition(catcher, { x: doc.clientWidth / 2, y: floorTop + 30 });
+      catcher.collisionFilter.category = p.bounds.max.y <= floorTop + 4 ? SOLID : GHOST;
       for (const b of ledges) {
         const want = b.top >= L ? SOLID : GHOST;
         if (want === b.collisionFilter.category) continue;
@@ -303,6 +321,11 @@
       if (Math.abs(p.angularVelocity) > 0.3) Body.setAngularVelocity(p, Math.sign(p.angularVelocity) * 0.3);
 
       rightSelf(dt);
+      // steer toward the mouse while falling, so it lands on what you're looking at
+      if (contacts === 0 && !hopping) {
+        const want = Math.max(-8, Math.min(8, (aimX() - p.position.x) * 0.05));
+        Body.setVelocity(p, { x: p.velocity.x + (want - p.velocity.x) * 0.12, y: p.velocity.y });
+      }
       const steps = 2;
       for (let i = 0; i < steps; i++) Engine.update(engine, dt / steps);
 
