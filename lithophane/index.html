@@ -125,7 +125,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}.mk{flex:1;min-heigh
     <div class="row"><button class="sm" id="reset">Reset settings</button></div>
   </div></details>
   </div><div class="end"><button class="btn" id="save">Download STL</button>
-  <p class="fine">5 x 7 in. Words backwards? Press Mirror. Photos stay in your browser.</p></div>
+  <p class="fine"><span id="face"></span> Photos stay in your browser.</p></div>
 </aside>
 </div>
 </main>
@@ -144,7 +144,7 @@ const A=127,B=177.8,FL=.13,IDS=['bright','contrast','detail','tmin','tmax','bord
 const S={look:'on',orient:'landscape',bg:'keep',tool:'move'},V={x:.5,y:.5};
 let src=null,mask=null,name='sample',sample=true,undo=[],job=0,busy=false,sess=null,queued=false;
 const defs={};IDS.forEach(i=>defs[i]=$(i).value);
-try{const o=JSON.parse(localStorage.getItem('litho1')||'{}');IDS.forEach(i=>{if(i in o)$(i).value=o[i]})}catch(e){}
+try{const o=JSON.parse(localStorage.getItem('litho1')||'{}');IDS.forEach(i=>{if(i in o&&i!=='side')$(i).value=o[i]})}catch(e){}
 const keep=()=>{try{localStorage.setItem('litho1',JSON.stringify(Object.fromEntries(IDS.map(i=>[i,$(i).value]))))}catch(e){}};
 const n=i=>+$(i).value,tick=()=>new Promise(r=>setTimeout(r));
 const say=(t,info)=>{$('msg').hidden=!t;$('msg').textContent=t||'';$('msg').className=info?'info':''};
@@ -207,6 +207,7 @@ function upd(){const z=n('zoom');$('zoomO').textContent=z===0?'Fill':z<0?'Fit '+
   for(const i of['bright','contrast','detail'])$(i+'O').textContent=$(i).value;for(const i of['tmin','tmax','border','brush'])$(i+'O').textContent=$(i).value+' mm';
   for(const k of['look','orient','bg','tool'])for(const b of $(k).children)b.setAttribute('aria-pressed',b.dataset.v===S[k]);
   $('tools').hidden=S.bg!=='remove';$('undo').disabled=!undo.length;
+  $('face').textContent=$('side').value==='flat'?'Flat side faces you, light behind the raised side.':'Raised side faces you, light behind the flat side.';
   $('hint').textContent=sample?'Sample picture. Choose a photo to start.':S.bg==='remove'&&S.tool!=='move'?'Red areas are removed. Paint to '+S.tool+'.':'Drag to move the photo. Scroll to zoom.';
   if(!queued){queued=true;requestAnimationFrame(draw)}}
 
