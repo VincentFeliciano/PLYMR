@@ -293,9 +293,9 @@ $('save').onclick=async()=>{if(busy)return;busy=true;$('save').disabled=true;con
   catch(e){say('The STL could not be built. Try the Light mesh setting.')}
   busy=false;$('save').disabled=false};
 
-// sample scene, so the tool opens working
+// sample photo (the cathedral print), with the drawn scene as a fallback, so the tool opens working
 const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000" viewBox="0 0 280 200"><rect width="280" height="200" fill="#fbe6ab"/><circle cx="196" cy="52" r="22" fill="#fff"/><path d="M0 130 60 62 98 100 150 44 214 112 250 84 280 108V200H0Z" fill="#c98d45"/><path d="M150 44 128 68 144 64 154 74 166 62Z" fill="#fff"/><path d="M0 146Q80 112 150 140T280 128V200H0Z" fill="#8f4d1f"/><path d="M0 160H280V200H0Z" fill="#dcae5b"/><path d="M40 172h70M150 180h84M84 190h56" stroke="#fff3cf" stroke-width="3"/><path d="M12 166 32 106 52 166ZM44 166 58 126 72 166ZM214 166 234 102 254 166ZM246 166 260 124 274 166Z" fill="#2f170a"/></svg>';
-const im=new Image();im.onload=()=>{if(!src){setSrc(im,1400,1000,'sample',1);upd()}};im.src='data:image/svg+xml,'+encodeURIComponent(svg);
+const fb=()=>{const im=new Image();im.onload=()=>{if(!src){setSrc(im,1400,1000,'sample',1);upd()}};im.src='data:image/svg+xml,'+encodeURIComponent(svg)}; const ph=new Image();ph.onload=()=>{if(!src){setSrc(ph,ph.naturalWidth,ph.naturalHeight,'sample',1);upd()}};ph.onerror=fb;ph.src='../assets/litho-sample-cathedral.jpg';
 S.bg='keep';upd();
 }
 </script>
