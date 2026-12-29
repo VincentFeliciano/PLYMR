@@ -1,0 +1,146 @@
+/* PLYMR - brutalist touches over the mid-century look (Dec 29, 2026).
+   Hard square edges, thick black rules, heavy offset shadows, raw mono labels
+   and a press-down feel on buttons. Arches, stripes, seal, sunbursts and the
+   [P] pattern stay. Loaded after each page's own styles; drop the <link> to undo. */
+:root{
+  --mono:"Space Mono","Courier New",ui-monospace,monospace;
+  --sh:var(--ink);      /* shadow colour on light grounds */
+  --hard:8px 8px 0 var(--sh);
+}
+/* dark grounds: shadows turn cherry red so they still read */
+.nav,.hero,.buy,.posters,.showcase,.litho,.boaty,.contact,footer,.qhero,.formzone,.back,.mk{--sh:var(--red)}
+
+/* thick rules between the light sections, and a blueprint grid on cream */
+.ticker{border-block:4px solid var(--ink)}
+.ticker span{font-family:var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.ticker span::after{border-radius:0;transform:rotate(45deg)}
+.shop,.gallery,.busts,.custom,.send{border-top:4px solid var(--ink)}
+.busts{border-bottom:4px solid var(--ink)}
+.shop,.busts,.send{background-image:linear-gradient(rgba(14,13,12,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(14,13,12,.07) 1px,transparent 1px);background-size:40px 40px}
+
+/* raw section numbers above each heading */
+main{counter-reset:sec}
+main>section h2::before{counter-increment:sec;content:"\00a7 " counter(sec,decimal-leading-zero);display:block;width:max-content;margin:0 0 14px;padding:2px 8px;
+  border:2px solid currentColor;font:700 13px/1.4 var(--mono);letter-spacing:.08em;text-shadow:none}
+
+/* headline shadows get heavier */
+.hero h1{text-shadow:5px 5px 0 var(--red)}
+.buy h2,.boaty h2,.litho-copy h2{text-shadow:4px 4px 0 var(--red)}
+
+/* tags become stamped labels */
+.tag{border-radius:0;padding:5px 12px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--sh);font:700 13px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.kicker{font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+
+/* buttons: square slabs that press down */
+.btn{border-radius:0;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--btn-sh,var(--sh));font-family:var(--mono);font-weight:700;font-size:15px;
+  text-transform:uppercase;letter-spacing:.04em;transition:transform .08s,box-shadow .08s,background .15s,color .15s}
+.btn.small{font-size:13px;box-shadow:4px 4px 0 var(--btn-sh,var(--sh))}
+.btn:hover{border-color:var(--ink);transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--btn-sh,var(--sh))}
+.btn:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--btn-sh,var(--sh))}
+.btn.ghost{border-color:var(--cream);--btn-sh:var(--mustard)}
+.btn.dark,.btn.ink,.stl .btn,.stlm-buy .btn{--btn-sh:var(--mustard)}
+.btn.dark:hover,.btn.ink:hover,.stl .btn:hover,.stlm-buy .btn:hover{border-color:var(--ink)}
+
+/* cards: hard edges, thick black borders, heavy offset shadows */
+.cat,.card,.kinds li,.story li figure,.litho-card,.litho-pick .pick,.reel figure,.boaty .three li{border-radius:0;border:3px solid var(--ink);box-shadow:var(--hard)}
+.cat .ico{border:3px solid var(--ink)}
+.card{transition:transform .1s,box-shadow .1s}
+.card:hover,.card:focus-visible{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--ink)}
+.card:active{transform:translate(4px,4px);box-shadow:3px 3px 0 var(--ink)}
+.litho-card,.litho-pick .pick{--sh:var(--ink)}
+.litho-card.tips{box-shadow:inset 0 0 0 3px var(--mustard),var(--hard)}
+.boaty .three li{box-shadow:8px 8px 0 var(--orange)}
+.boaty .three li::before{border-radius:0;border:3px solid var(--ink)}
+.story li figure::after,.litho-steps li::before{border-radius:0;border:3px solid var(--ink)}
+.story .wide{border-radius:0;border:3px solid var(--ink);box-shadow:var(--hard)}
+
+/* STL store cards: each keeps its colour as a heavy shadow */
+.stl{border-radius:0;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--mustard)}
+.stl.t{box-shadow:8px 8px 0 var(--teal)}.stl.o{box-shadow:8px 8px 0 var(--orange)}.stl.k{box-shadow:8px 8px 0 var(--red)}
+.stl-ph img{border:3px solid var(--ink);border-bottom:0}
+.stl-count{border-radius:0;font-family:var(--mono)}
+
+/* gallery tabs: one hard slab */
+.tabs{border-radius:0;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.tabs button{border-radius:0;font-family:var(--mono);text-transform:uppercase;font-size:14px;letter-spacing:.04em}
+
+/* boxes on dark grounds */
+.note,.boaty-note,.formats{border-radius:0;border:2px solid var(--cream);box-shadow:6px 6px 0 var(--sh)}
+.feats article{border-radius:0;box-shadow:6px 6px 0 #000}
+.socials a{border-radius:0;border:3px solid var(--cream);box-shadow:6px 6px 0 var(--c,var(--mustard));transition:transform .08s,box-shadow .08s,background .15s}
+.socials a:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--c,var(--mustard))}
+.socials a:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--c,var(--mustard))}
+.reel figure{box-shadow:8px 8px 0 var(--ink)}
+.boaty-shot,.boaty-demo video{border-radius:0}
+
+/* pop-ups */
+dialog,.stl-modal{border-radius:0;border:4px solid var(--ink);box-shadow:14px 14px 0 var(--mustard)}
+#close,.stlm-x{border-radius:0;border:2px solid var(--mustard)}
+@media(max-width:760px){.stl-modal{border:0;box-shadow:none}}
+
+/* quote page */
+.card-form{border-radius:0;border:4px solid var(--ink);box-shadow:12px 12px 0 var(--mustard)}
+.jobs li{border-width:3px}
+
+/* lithophane maker */
+.mk .btn,.mk .sm,.mk .seg,.mk select,.mk dl,#msg{border-radius:0}
+.mk .btn{border-color:var(--ink);box-shadow:4px 4px 0 var(--red)}
+.mk .btn:hover{border-color:var(--ink)}
+.mk .btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--red)}
+.mk dl{border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+#view{box-shadow:10px 10px 0 var(--ink)}
+
+/* V, Dec 29: no arch tops on product and gallery photos, so nothing gets cropped */
+.card img,.stl-ph img,.story li img,.thumbs button{border-radius:0}
+.card img,.stl-ph img{object-fit:cover}
+.arch,.arch img,.show-main{border-radius:0}
+
+/* V, Dec 29: "Now showing" arrows - bigger square slabs, arrow drawn dead centre */
+.posters .row-head{align-items:center}
+.arrows{gap:16px}
+.arrows button{width:64px;height:64px;padding:0;border:3px solid var(--ink);border-radius:0;background-color:var(--mustard);font-size:0;color:transparent;
+  background-position:center;background-repeat:no-repeat;background-size:34px 34px;box-shadow:5px 5px 0 var(--red);transition:transform .08s,box-shadow .08s,background-color .15s}
+#prev{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%230e0d0c' stroke-width='4.5' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M28 16H6M14 7l-9 9 9 9'/%3E%3C/svg%3E")}
+#next{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%230e0d0c' stroke-width='4.5' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M4 16h22M18 7l9 9-9 9'/%3E%3C/svg%3E")}
+.arrows button:hover{background-color:var(--orange);border-color:var(--ink);transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--red)}
+.arrows button:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--red)}
+#prev,#next{background-position:center;background-repeat:no-repeat;background-size:34px 34px}
+@media(max-width:600px){.arrows button{width:56px;height:56px}#prev,#next{background-size:30px 30px}}
+
+/* V, Dec 29: "Now showing" scroll bar - a hard mustard slab on a black track */
+.reel{scrollbar-color:auto;scrollbar-width:auto}
+.reel::-webkit-scrollbar{height:22px}
+.reel::-webkit-scrollbar-track{background:var(--ink);border:3px solid var(--ink);box-shadow:inset 0 0 0 2px var(--cream);margin-inline:max(16px,calc((100vw - 1240px)/2 + 40px))}
+.reel::-webkit-scrollbar-thumb{background:var(--mustard);border:3px solid var(--ink);border-radius:0;box-shadow:inset -4px -4px 0 var(--gold)}
+.reel::-webkit-scrollbar-thumb:hover{background:var(--orange)}
+.reel::-webkit-scrollbar-button{display:none}
+@supports (-moz-appearance:none){.reel{scrollbar-color:var(--mustard) var(--ink)}}
+
+/* V, Dec 29: lithophane picture - square tags, shadowed stamp, cathedral photo on black */
+.lp-tag{border-radius:0;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-family:var(--mono);text-transform:uppercase;font-size:13px;letter-spacing:.05em}
+.lp-photo{border-color:var(--ink);border-radius:0;background:var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.lp-print{border-radius:0}
+.litho .burst-sh{position:absolute;inset:0;z-index:3;pointer-events:none;filter:drop-shadow(6px 6px 0 var(--ink))}
+
+/* V, Dec 29: no round edges anywhere - chips, badges, icon tiles and dots go square.
+   (Stamps keep their shape: the [P] seal, the starburst stickers and the quote-page seal.) */
+.chips li,.jobs li,.boaty .fmt li,.stl-count,.stlm-n,.stlm-nav,.stlm-thumbs button,.stlm-thumbs img,.stlm-thumbs .is-spin::after,
+.cat .ico,.craft .ci,.boaty-screens img,.boaty-shot img,.boaty-demo video,.thumbs button,.lp-print,.lp-photo,.lp-print img,.lp-photo img{border-radius:0}
+.chips li{border:2px solid var(--ink)}
+.price,.stlm-price{border-radius:0;border:3px solid var(--ink)}
+.boaty li::before,.litho-card.tips li::before{border-radius:0}
+.cat .ico{box-shadow:5px 5px 0 var(--ink)}
+.cat.k .ico{box-shadow:5px 5px 0 var(--red)}.cat.c .ico{box-shadow:5px 5px 0 var(--mustard)}
+
+/* Keep them close: square bust frame on retro sunset stripes */
+.cameo::before{width:84%;aspect-ratio:auto;height:78%;right:-12%;top:-7%;border-radius:0;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);
+  background:linear-gradient(var(--mustard) 0 17%,var(--cream) 0 21%,var(--mustard) 0 31%,var(--cream) 0 36%,var(--orange) 0 48%,var(--cream) 0 54%,var(--orange) 0 64%,var(--cream) 0 71%,var(--red) 0 82%,var(--cream) 0 90%,var(--teal) 0)}
+.cameo::after{display:none}
+.cameo img{border-radius:0;border:4px solid var(--ink);box-shadow:var(--hard)}
+
+/* Follow the build: each dot becomes the platform's mark in the same colour */
+.socials a::before{border-radius:0;background:var(--c,var(--mustard));-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+.socials a:nth-child(1){--logo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 3h21v8h-4.5V7.5H13v6.3h8v4.6h-8v6.1h8.5V21H26v8H5v-4.2h3.2V7.2H5z'/%3E%3C/svg%3E")}
+.socials a:nth-child(2){--logo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3.5' y='3.5' width='25' height='25' rx='7.5' fill='none' stroke='%23000' stroke-width='3.6'/%3E%3Ccircle cx='16' cy='16' r='5.9' fill='none' stroke='%23000' stroke-width='3.6'/%3E%3Ccircle cx='23.6' cy='8.4' r='2.1'/%3E%3C/svg%3E")}
+.socials a:nth-child(3){--logo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M22.6 14.6c-.6-3.6-3.1-5.4-6.4-5.4-3.4 0-5.6 2.3-5.6 5.3 0 2.7 1.9 4.4 4.6 4.4 3.3 0 5.6-2.6 5.6-6.6v-.3M21.1 13c4.6 1.2 6.4 4.1 5.6 7.6-.9 4.2-4.8 7.6-10.6 7.6C9 28.2 4 23 4 16S9 3.8 16.2 3.8c5.4 0 9.2 2.7 10.6 7.4' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.socials a:nth-child(4){--logo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M16 2a14 14 0 1 1 0 28 14 14 0 0 1 0-28zM12 7h6a6 6 0 0 1 0 12h-2.6l-1.7 7.5h-3.2zM15.2 10.2h2.6a2.8 2.8 0 0 1 0 5.6h-3.3z'/%3E%3C/svg%3E")}
