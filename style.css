@@ -355,7 +355,13 @@ dialog.stl-modal p.tag{margin:0 0 10px;font:600 15px var(--body)}
   background:repeating-conic-gradient(from 0deg at 26% 46%,#22403f 0 6deg,var(--deep) 6deg 12deg)}
 .litho-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,70px);align-items:center}
 .litho-art{position:relative;margin:0;justify-self:center;width:min(100%,540px)}
-.litho-art svg{display:block;width:100%;height:auto}
+.litho-art{padding:0 0 18% 0}
+.litho-art::before{content:"";position:absolute;inset:-12% -10% 0 -6%;background:radial-gradient(closest-side,#f8c51a66,#f8c51a1a 60%,transparent);pointer-events:none}
+.litho-art img{display:block;width:100%;height:auto}
+.lp-print{position:relative;margin-left:8%;border:8px solid var(--ink);border-radius:6px;box-shadow:0 18px 40px #000a;transform:rotate(2deg)}
+.lp-photo{position:absolute;left:0;bottom:0;width:52%;border:7px solid var(--paper);border-radius:4px;box-shadow:0 14px 30px #000a;transform:rotate(-6deg)}
+.lp-tag{position:absolute;left:12px;top:-16px;padding:5px 14px;border-radius:999px;background:var(--paper);color:var(--ink);font:700 15px/1.2 var(--body);white-space:nowrap}
+.lp-tag.on{left:auto;right:14px;top:auto;bottom:-16px;background:var(--red);color:var(--paper)}
 .litho .burst{top:-10px;left:-6px;right:auto;background:var(--mustard);transform:rotate(-10deg)}
 .litho .tag{background:var(--mustard);color:var(--ink)}
 .litho-copy h2{color:var(--mustard);font-size:clamp(38px,5.6vw,62px);text-shadow:3px 3px 0 var(--red);margin-bottom:6px}

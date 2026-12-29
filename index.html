@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=hero5">
+<link rel="stylesheet" href="style.css?v=litho6">
 </head>
 <body>
 
@@ -607,38 +607,8 @@
 <section class="litho" id="lithophanes" aria-labelledby="litho-h">
   <div class="wrap litho-in">
     <figure class="litho-art">
-      <svg viewBox="0 0 520 440" role="img" aria-labelledby="litho-art-t">
-        <title id="litho-art-t">Illustration of a lithophane: a pale blank panel with the light off, and the same panel glowing with a mountain lake scene when lit from behind</title>
-        <defs>
-          <radialGradient id="lp-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f8c51a" stop-opacity=".75"/><stop offset=".55" stop-color="#f8c51a" stop-opacity=".22"/><stop offset="1" stop-color="#f8c51a" stop-opacity="0"/></radialGradient>
-          <linearGradient id="lp-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8dc"/><stop offset="1" stop-color="#f7cf6b"/></linearGradient>
-          <filter id="lp-off" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".2" intercept=".74"/><feFuncG type="linear" slope=".2" intercept=".72"/><feFuncB type="linear" slope=".2" intercept=".66"/></feComponentTransfer></filter>
-          <symbol id="lp-scene" viewBox="0 0 260 320">
-            <rect width="260" height="320" fill="url(#lp-sky)"/>
-            <circle cx="180" cy="88" r="34" fill="#fffbea"/>
-            <polygon points="0,210 60,130 100,170 150,100 210,175 260,140 260,320 0,320" fill="#e3a04a"/>
-            <path d="M0 250Q80 200 140 240T260 225V320H0Z" fill="#b8662a"/>
-            <rect y="262" width="260" height="58" fill="#f0be5e"/>
-            <path d="M40 280h60M140 292h80M70 304h50" stroke="#fbe3a1" stroke-width="4" stroke-linecap="round"/>
-            <g fill="#5a2b10"><polygon points="24,264 42,204 60,264"/><polygon points="52,264 68,222 84,264"/><polygon points="200,262 218,196 236,262"/><polygon points="226,262 240,222 254,262"/></g>
-          </symbol>
-          <clipPath id="lp-on-clip"><rect x="200" y="40" width="260" height="320" rx="18"/></clipPath>
-          <clipPath id="lp-off-clip"><rect x="40" y="170" width="170" height="210" rx="14"/></clipPath>
-        </defs>
-        <circle cx="330" cy="200" r="230" fill="url(#lp-glow)"/>
-        <g clip-path="url(#lp-on-clip)"><use href="#lp-scene" x="200" y="40" width="260" height="320"/></g>
-        <rect x="200" y="40" width="260" height="320" rx="18" fill="none" stroke="#0e0d0c" stroke-width="10"/>
-        <rect x="262" y="360" width="136" height="20" fill="#0e0d0c"/>
-        <rect x="228" y="378" width="204" height="24" rx="8" fill="#f8c51a" stroke="#0e0d0c" stroke-width="5"/>
-        <g transform="rotate(-9 125 275)">
-          <g clip-path="url(#lp-off-clip)"><use href="#lp-scene" x="40" y="170" width="170" height="210" filter="url(#lp-off)"/></g>
-          <rect x="40" y="170" width="170" height="210" rx="14" fill="none" stroke="#0e0d0c" stroke-width="8"/>
-          <rect x="70" y="392" width="110" height="34" rx="17" fill="#ede2c8"/>
-          <text x="125" y="415" text-anchor="middle" font-family="Jost,Futura,sans-serif" font-weight="700" font-size="17" fill="#0e0d0c">Light off</text>
-        </g>
-        <rect x="372" y="14" width="110" height="34" rx="17" fill="#c7352b"/>
-        <text x="427" y="37" text-anchor="middle" font-family="Jost,Futura,sans-serif" font-weight="700" font-size="17" fill="#f7f0dd">Light on</text>
-      </svg>
+      <div class="lp-print"><img src="assets/litho-cathedral-print.jpg" alt="A white lithophane panel of a cathedral on a black stand, glowing with the light behind it" width="900" height="696" loading="lazy" decoding="async"><span class="lp-tag on">The print, lit</span></div>
+      <div class="lp-photo"><img src="assets/litho-cathedral-photo.jpg" alt="The original color photo of the same cathedral at sunset" width="720" height="408" loading="lazy" decoding="async"><span class="lp-tag">The photo</span></div>
       <div class="burst">Hold it<br>to the<br>light!</div>
     </figure>
     <div class="litho-copy">
