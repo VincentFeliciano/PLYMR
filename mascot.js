@@ -203,10 +203,10 @@
         if (!h.offsetParent) continue;
         for (const r of lineRects(h)) add({ left: r.left, right: r.right, top: r.top, bottom: r.top + r.height, height: r.height }, 0.14);
       }
-      const boxes = 'main .card, main .stl, main figure, main .btn, main .tag, main .chips, main .ticker, main .socials a, main img, main video';
+      const boxes = 'main .hub-card, main .card, main .stl, main figure, main .btn, main .tag, main .chips, main .ticker, main .socials a, main img, main video';
       for (const e of document.querySelectorAll(boxes)) {
         if (!e.offsetParent || e.closest('dialog')) continue;
-        if (e.parentElement.closest('.card, .stl, figure, .socials a')) continue;  // one ledge per card
+        if (e.parentElement.closest('.hub-card, .card, .stl, figure, .socials a')) continue;  // one ledge per card
         const r = e.getBoundingClientRect();
         if (r.width > doc.clientWidth * 0.9 && r.height > innerHeight * 0.6) continue; // skip full-bleed blocks
         add(r);
